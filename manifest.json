@@ -1,0 +1,25 @@
+{
+  "name": "ALDC APP - Belajar, Bertumbuh, dan Berprestasi",
+  "short_name": "ALDC APP",
+  "description": "Pusat akses cepat program belajar, layanan, dan arsip digital Al-Ukhuwah Learning Development Center.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FC",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
