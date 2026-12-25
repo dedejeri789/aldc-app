@@ -998,6 +998,203 @@
       }
     }
 
+    function closePwaGuideModal() {
+      const modal = document.getElementById('pwa-guide-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================
+    // DATA DUMMY (DIGUNAKAN SAAT IS_PREVIEW = true)
+    // =========================================================
+    const DUMMY_DATA = {
+      pengaturan: {
+        app_tagline: 'Belajar, Bertumbuh, dan Berprestasi',
+        section_home_title: 'Program Unggulan',
+        about_title: 'Tentang ALDC',
+        about_desc: 'ALDC adalah pusat pendidikan dan pembelajaran inklusif yang mendampingi tumbuh kembang siswa melalui program Al-Qur\'an, bimbingan belajar terpadu, penerbitan buku, dan kepemimpinan siswa.',
+        visi: 'Mewujudkan generasi pembelajar yang inklusif, berakhlak Qur\'ani, mandiri, dan berprestasi.',
+        misi: '1. Menyelenggarakan bimbingan belajar & tahfidz inklusif yang ramah anak.\n2. Mendorong budaya literasi dan penerbitan karya siswa.\n3. Melatih jiwa kepemimpinan dan kemandirian peserta didik.',
+        jam_operasional: 'Senin – Sabtu, 08.00 – 17.00 WIB',
+        email: 'info@aldc.id',
+        instagram: '@aldc.official',
+        whatsapp_url: 'https://wa.me/6281234567890',
+        website_url: 'https://aldc.id',
+        alamat: 'Yogyakarta, Indonesia'
+      },
+      links: [
+        { ID: 'LNK-01', Judul: "Tahsin dan Tahfidz Qur'an Inklusi", Subjudul: "Tahsin & Hafalan Al-Qur'an", Kategori: "Al-Qur'an", Link_Tujuan: 'https://drive.google.com', Ikon: 'quran', Unggulan: 'Ya', Urutan: 1, Status: 'Aktif' },
+        { ID: 'LNK-02', Judul: 'Bimbel ALDC', Subjudul: 'Bimbingan Belajar Terpadu', Kategori: 'Akademik', Link_Tujuan: 'https://drive.google.com', Ikon: 'bimbel', Unggulan: 'Ya', Urutan: 2, Status: 'Aktif' },
+        { ID: 'LNK-03', Judul: 'Penerbitan Buku', Subjudul: 'Cetak & Terbitkan Karya', Kategori: 'Literasi', Link_Tujuan: 'https://drive.google.com', Ikon: 'buku', Unggulan: 'Ya', Urutan: 3, Status: 'Aktif' },
+        { ID: 'LNK-04', Judul: 'School Leader', Subjudul: 'Pelatihan Kepemimpinan Siswa', Kategori: 'Kepemimpinan', Link_Tujuan: 'https://drive.google.com', Ikon: 'piala', Unggulan: 'Ya', Urutan: 4, Status: 'Aktif' },
+        { ID: 'LNK-05', Judul: 'Pendidikan Inklusi', Subjudul: 'Layanan & Pendampingan Inklusif', Kategori: 'Inklusi', Link_Tujuan: '', Ikon: 'inklusi', Unggulan: 'Ya', Urutan: 5, Status: 'Aktif' }
+      ],
+      arsip: [
+        { ID: 'FLD-01', Parent_ID: 'ROOT', Nama: 'Dokumentasi Kegiatan 2026', Deskripsi: 'Kumpulan foto & video kegiatan', Tipe: 'Folder', Link_Tujuan: '', Urutan: 1, Status: 'Aktif' },
+        { ID: 'FLD-02', Parent_ID: 'ROOT', Nama: 'Arsip Administrasi & Kurikulum', Deskripsi: 'Modul, silabus, dan panduan guru', Tipe: 'Folder', Link_Tujuan: '', Urutan: 2, Status: 'Aktif' },
+        { ID: 'FLD-01A', Parent_ID: 'FLD-01', Nama: 'Semester 1 (Jan - Jun)', Deskripsi: 'Folder dokumentasi semester 1', Tipe: 'Folder', Link_Tujuan: '', Urutan: 1, Status: 'Aktif' },
+        { ID: 'DOC-01', Parent_ID: 'FLD-01A', Nama: 'Album Foto Pembukaan Bimbel', Deskripsi: 'Google Drive - Dokumentasi HD', Tipe: 'Link', Link_Tujuan: 'https://drive.google.com', Urutan: 1, Status: 'Aktif' },
+        { ID: 'DOC-04', Parent_ID: 'FLD-02', Nama: 'Panduan Pembelajaran Inklusif (PDF)', Deskripsi: 'Dokumen resmi kurikulum ALDC', Tipe: 'Link', Link_Tujuan: 'https://drive.google.com', Urutan: 1, Status: 'Aktif' }
+      ],
+      notifikasi: [
+        { ID: 'NTF-01', Judul: 'Selamat Datang di Web App ALDC', Pesan: 'Seluruh tautan program dan arsip dokumentasi kini dapat diakses dalam satu aplikasi.', Tanggal: '2026-12-25', Link_Terkait: '', Status: 'Aktif' }
+      ]
+    };
+
+    // =========================================================
+    // IKON ILUSTRASI PROGRAM (SVG & URL GAMBAR KUSTOM)
+    // =========================================================
+    function getProgramIconHTML(iconKey) {
+      const key = String(iconKey || 'link').trim();
+      if (/^https?:\/\//i.test(key)) {
+        return `
+          <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="${escapeHtml(key)}" alt="Ikon" class="w-full h-full object-contain rounded-xl" />
+          </div>`;
+      }
+
+      const k = key.toLowerCase();
+      if (k === 'quran') {
+        return `
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+              <path d="M12 36L24 27L36 36" stroke="#92400E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 18C14 15 20 15 24 19C28 15 34 15 38 18V30C34 27 28 27 24 31C20 27 14 27 10 30V18Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M24 19V31" stroke="#D97706" stroke-width="2"/>
+              <circle cx="24" cy="11" r="2.2" fill="#F59E0B"/>
+            </svg>
+          </div>`;
+      }
+      if (k === 'bimbel') {
+        return `
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+              <rect x="10" y="29" width="28" height="6" rx="2.5" fill="#4F46E5"/>
+              <rect x="12" y="23" width="24" height="6" rx="2.5" fill="#F59E0B"/>
+              <path d="M24 10L39 17L24 24L9 17L24 10Z" fill="#334155"/>
+              <path d="M36 18.5V25" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>`;
+      }
+      if (k === 'buku') {
+        return `
+          <div class="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+              <rect x="11" y="10" width="20" height="27" rx="3" fill="#EA580C"/>
+              <rect x="14" y="13" width="14" height="21" rx="1.5" fill="#FFEDD5"/>
+              <path d="M29 33L37 20L40 22L32 35L28 36L29 33Z" fill="#1E3A8A"/>
+            </svg>
+          </div>`;
+      }
+      if (k === 'piala') {
+        return `
+          <div class="w-12 h-12 rounded-2xl bg-yellow-50 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+              <path d="M15 11H33V20C33 25 29 29 24 29C19 29 15 25 15 20V11Z" fill="#F59E0B"/>
+              <path d="M15 14H10C10 19 12 22 15 22" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M33 14H38C38 19 36 22 33 22" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="21.5" y="29" width="5" height="5" fill="#D97706"/>
+              <rect x="16" y="34" width="16" height="4" rx="2" fill="#1E293B"/>
+              <path d="M24 15L25.5 18.2L29 18.6L26.3 21L27 24.5L24 22.8L21 24.5L21.7 21L19 18.6L22.5 18.2L24 15Z" fill="#FEF3C7"/>
+            </svg>
+          </div>`;
+      }
+      if (k === 'inklusi') {
+        return `
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+              <circle cx="17" cy="17" r="4" fill="#10B981"/>
+              <circle cx="31" cy="17" r="4" fill="#3B82F6"/>
+              <path d="M10 31C10 26.5 13.5 23.5 17 23.5C20.5 23.5 24 26.5 24 31" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 31C24 26.5 27.5 23.5 31 23.5C34.5 23.5 38 26.5 38 31" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 36L20.5 32.8C19 31.4 19 29.2 20.5 27.9C21.8 26.7 23.5 27.1 24 28.4C24.5 27.1 26.2 26.7 27.5 27.9C29 29.2 29 31.4 27.5 32.8L24 36Z" fill="#F43F5E"/>
+            </svg>
+          </div>`;
+      }
+      return `
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+          </svg>
+        </div>`;
+    }
+
+    // =========================================================
+    // INISIALISASI & MUAT DATA DARI GAS / PREVIEW
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Muat daftar ID notifikasi yang sudah dibaca
+      try {
+        const savedReads = localStorage.getItem('aldc_read_notifs');
+        if (savedReads) appState.readNotifIds = JSON.parse(savedReads);
+      } catch (e) {}
+
+      // Muat sesi login admin jika masih aktif
+      try {
+        const savedUser = sessionStorage.getItem('aldc_user');
+        if (savedUser) appState.user = JSON.parse(savedUser);
+      } catch (e) {}
+
+      // Tampilkan info Mode Preview jika IS_PREVIEW = true
+      if (IS_PREVIEW) {
+        const prevBanner = document.getElementById('preview-banner');
+        const prevHint = document.getElementById('preview-login-hint');
+        if (prevBanner) prevBanner.classList.remove('hidden');
+        if (prevHint) prevHint.classList.remove('hidden');
+      }
+
+      // Pintasan keyboard Ctrl + Shift + A untuk membuka Login Admin di Laptop
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          switchTab('profil');
+          if (!appState.user) revealAdminLoginBox();
+        }
+      });
+
+      // Cek URL hash #admin
+      if (window.location.hash === '#admin') {
+        switchTab('profil');
+        if (!appState.user) setTimeout(revealAdminLoginBox, 400);
+      }
+
+      updateAuthUI();
+      initPwaSupport();
+      refreshAllData();
+    });
+
+    async function refreshAllData() {
+      showLoading(true);
+      try {
+        if (IS_PREVIEW) {
+          await new Promise(r => setTimeout(r, 250));
+          appState.pengaturan = { ...DUMMY_DATA.pengaturan };
+          appState.links = JSON.parse(JSON.stringify(DUMMY_DATA.links));
+          appState.arsip = JSON.parse(JSON.stringify(DUMMY_DATA.arsip));
+          appState.notifikasi = JSON.parse(JSON.stringify(DUMMY_DATA.notifikasi));
+        } else {
+          const res = await fetch(`${GAS_URL}?action=getInitialData`);
+          const json = await res.json();
+          if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
+          const d = json.data || {};
+          appState.pengaturan = d.pengaturan || {};
+          appState.links = Array.isArray(d.links) ? d.links : [];
+          appState.arsip = Array.isArray(d.arsip) ? d.arsip : [];
+          appState.notifikasi = Array.isArray(d.notifikasi) ? d.notifikasi : [];
+        }
+
+        applyPengaturanUI();
+        renderHomeLinks();
+        renderArsip();
+        renderNotifikasi();
+        if (appState.user) renderAdminLists();
+        checkUnreadNotifPopup();
+      } catch (err) {
+        showToast('Gagal memuat data: ' + err.message);
+      } finally {
+        showLoading(false);
+      }
+    }
+
     async function callGasPost(payload) {
       const res = await fetch(GAS_URL, {
         method: 'POST',
