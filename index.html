@@ -156,7 +156,7 @@
           </div>
         </div>
 
-        <!-- Sapaan Statis (Disimpan langsung di Blogger agar tampil rapi & instan) -->
+        <!-- Sapaan Statis (Disimpan langsung di kode agar tampil rapi & instan) -->
         <div id="header-greeting-box" class="mb-5">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-semibold text-amber-200 tracking-wide mb-2">
             <span>Assalamu'alaikum</span>
@@ -258,7 +258,7 @@
       <div id="preview-banner" class="hidden mx-5 mt-3 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-          <span><strong>Mode Preview:</strong> Menggunakan data contoh. Ubah <code class="font-mono bg-amber-100 px-1 rounded">IS_PREVIEW = false</code> saat deploy ke Blogger.</span>
+          <span><strong>Mode Preview:</strong> Menggunakan data contoh. Ubah <code class="font-mono bg-amber-100 px-1 rounded">IS_PREVIEW = false</code> saat deploy.</span>
         </div>
       </div>
 
@@ -780,28 +780,19 @@
       </div>
 
       <!-- ================================================= -->
-      <!-- MODAL PANDUAN INSTALL PWA KHUSUS iPHONE / iOS     -->
+      <!-- MODAL PANDUAN INSTALL PWA (ANDROID & iPHONE)      -->
       <!-- ================================================= -->
-      <div id="ios-install-modal" class="hidden fixed inset-0 z-[1000003] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeIosInstallModal()">
+      <div id="pwa-guide-modal" class="hidden fixed inset-0 z-[1000003] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closePwaGuideModal()">
         <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-up border border-blue-100">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-heading font-extrabold text-slate-900 text-base">Install ALDC di iPhone</h3>
-            <button onclick="closeIosInstallModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-lg">&times;</button>
+            <h3 id="pwa-guide-title" class="font-heading font-extrabold text-slate-900 text-base">Cara Install Aplikasi ALDC</h3>
+            <button onclick="closePwaGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-lg">&times;</button>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            Untuk memasang aplikasi <strong>ALDC APP</strong> di layar utama iPhone/iPad Anda, ikuti 2 langkah mudah berikut melalui browser <strong>Safari</strong>:
+          <p id="pwa-guide-desc" class="text-xs text-slate-600 leading-relaxed mb-4">
+            Pasang <strong>ALDC APP</strong> ke layar utama HP Anda agar bisa dibuka langsung seperti aplikasi:
           </p>
-          <ol class="space-y-3 text-xs text-slate-700 mb-5">
-            <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
-              <span>Ketuk ikon <strong>Bagikan (Share)</strong> berbentuk kotak dengan panah ke atas di bagian bawah layar Safari.</span>
-            </li>
-            <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
-              <span>Geser ke bawah lalu pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>, kemudian ketuk <strong>Tambah</strong>.</span>
-            </li>
-          </ol>
-          <button onclick="closeIosInstallModal()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+          <ol id="pwa-guide-steps" class="space-y-3 text-xs text-slate-700 mb-5"></ol>
+          <button onclick="closePwaGuideModal()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
             Baik, Mengerti
           </button>
         </div>
@@ -818,7 +809,7 @@
   <script>
     // =========================================================
     // KONFIGURASI APLIKASI
-    // UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
+    // UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE VERCEL
     // =========================================================
     const IS_PREVIEW = false; // Set default true untuk Canvas
     const GAS_URL = "https://script.google.com/macros/s/AKfycbyw6ZQUTbzRWf8qruAIcH5hRIjTdVTnGKrusUBEiVwR-0GccrcoEwYZ3eJ_HU_DpSya/exec";
@@ -845,6 +836,21 @@
     let secretTapCount = 0;
     let secretTapTimer = null;
     let deferredPwaPrompt = null;
+
+    // Tangkap event install bawaan SEAWAL MUNGKIN agar tidak terlewat
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      if (!isAppInstalled() && !sessionStorage.getItem('aldc_pwa_dismissed')) {
+        showPwaBanner();
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      hidePwaBanner();
+      showToast('Aplikasi ALDC berhasil diinstall di perangkat Anda!');
+    });
 
     // =========================================================
     // PWA (PROGRESSIVE WEB APP): SERVICE WORKER & INSTALL PROMPT
@@ -873,27 +879,13 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      // Tangkap event install bawaan Android / Chrome / Edge
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPwaPrompt = e;
-        if (!isAppInstalled() && !sessionStorage.getItem('aldc_pwa_dismissed')) {
-          showPwaBanner();
-        }
-      });
-
-      // Otomatis sembunyikan banner segera setelah pengguna selesai menginstall
-      window.addEventListener('appinstalled', () => {
-        deferredPwaPrompt = null;
-        hidePwaBanner();
-        showToast('Aplikasi ALDC berhasil diinstall di perangkat Anda!');
-      });
-
-      // Untuk pengguna iPhone/iPad (Safari) atau saat Mode Preview di Canvas
+      // Tampilkan banner install jika belum terinstall & belum ditutup di sesi ini
       if (!sessionStorage.getItem('aldc_pwa_dismissed')) {
-        if (isIosDevice() || IS_PREVIEW) {
-          showPwaBanner();
-        }
+        setTimeout(() => {
+          if (!isAppInstalled() && !sessionStorage.getItem('aldc_pwa_dismissed')) {
+            showPwaBanner();
+          }
+        }, 800);
       }
     }
 
@@ -914,6 +906,7 @@
     }
 
     async function triggerPwaInstall() {
+      // 1. Jika browser mendukung install 1-klik (Chrome/Edge Android & Desktop)
       if (deferredPwaPrompt) {
         deferredPwaPrompt.prompt();
         const choice = await deferredPwaPrompt.userChoice;
@@ -925,21 +918,45 @@
         return;
       }
 
-      if (isIosDevice()) {
-        const modal = document.getElementById('ios-install-modal');
-        if (modal) modal.classList.remove('hidden');
-        return;
-      }
-
-      if (IS_PREVIEW) {
-        showToast('Mode Preview: Tombol Install akan memunculkan pop-up install otomatis saat dibuka di HP (Vercel).');
-      } else {
-        showToast('Ketuk menu browser (⋮) lalu pilih "Tambahkan ke layar utama / Install App".');
-      }
+      // 2. Jika belum ada native prompt (iPhone Safari / browser bawaan / WA), tampilkan panduan singkat
+      openPwaGuideModal();
     }
 
-    function closeIosInstallModal() {
-      const modal = document.getElementById('ios-install-modal');
+    function openPwaGuideModal() {
+      const modal = document.getElementById('pwa-guide-modal');
+      const title = document.getElementById('pwa-guide-title');
+      const steps = document.getElementById('pwa-guide-steps');
+      if (!modal || !steps) return;
+
+      if (isIosDevice()) {
+        if (title) title.textContent = 'Install ALDC di iPhone / iPad';
+        steps.innerHTML = `
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+            <span>Buka halaman ini di browser <strong>Safari</strong>, lalu ketuk ikon <strong>Bagikan (Share)</strong> di bagian bawah layar.</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+            <span>Geser ke bawah, pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>, lalu ketuk <strong>Tambah</strong>.</span>
+          </li>`;
+      } else {
+        if (title) title.textContent = 'Install ALDC di HP Android';
+        steps.innerHTML = `
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+            <span>Pastikan Anda membuka link ini di <strong>Google Chrome</strong> (jika dari WhatsApp, ketuk <strong>⋮</strong> lalu pilih <strong>Buka di Chrome</strong>).</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+            <span>Ketuk ikon titik tiga <strong>(⋮)</strong> di pojok kanan atas Chrome, lalu pilih <strong>Tambahkan ke layar utama / Install aplikasi</strong>.</span>
+          </li>`;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closePwaGuideModal() {
+      const modal = document.getElementById('pwa-guide-modal');
       if (modal) modal.classList.add('hidden');
     }
 
@@ -1247,7 +1264,7 @@
 
     // =========================================================
     // RENDER PENGATURAN DARI GOOGLE SHEETS
-    // (Teks header disimpan statis di Blogger agar tidak terpengaruh sheet)
+    // (Teks header disimpan statis di kode agar tidak terpengaruh sheet)
     // =========================================================
     function applyPengaturanUI() {
       const p = appState.pengaturan;
@@ -1847,8 +1864,6 @@
 
     // =========================================================
     // PANEL ADMIN: KELOLA (TAMBAH, EDIT, HAPUS) LINK, ARSIP, NOTIF
-    // =========================================================
-    // PANEL ADMIN: KELOLA LINK, FOLDER ARSIP, & NOTIFIKASI
     // =========================================================
     function switchAdminSubtab(sub) {
       ['links', 'arsip', 'notif'].forEach(s => {
