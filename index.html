@@ -1,0 +1,2243 @@
+<!-- ========================================================= -->
+<!-- THUMBNAIL POSTINGAN BLOGGER (TERSEMBUNYI DI HALAMAN)      -->
+<!-- ========================================================= -->
+<div style="display:none;">
+  <img src="https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w600" alt="ALDC Web App" />
+</div>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALDC APP - Belajar, Bertumbuh, dan Berprestasi</title>
+
+  <!-- Konfigurasi PWA (Progressive Web App) untuk Vercel -->
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="description" content="Pusat akses cepat program belajar, layanan, dan arsip digital Al-Ukhuwah Learning Development Center." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ALDC APP" />
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w192" />
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w192" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset agar tampil penuh menutupi template bawaan Blogger di HP & Laptop */
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      height: 100% !important;
+      width: 100% !important;
+      background-color: #E2E8F0 !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sembunyikan elemen bawaan template Blogger di Desktop/Laptop */
+    .sidebar-container,
+    .centered-top-container,
+    .blog-pager,
+    .post-header,
+    .post-footer,
+    .comments,
+    footer.footer {
+      display: none !important;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Overlay Full-Page untuk membungkus seluruh aplikasi di atas Blogger */
+    #aldc-app-root {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 2147483647 !important;
+      display: block !important;
+      background-color: #E8EEF7;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Gradasi Header sesuai desain referensi */
+    .aldc-header-bg {
+      background: linear-gradient(155deg, #1E40AF 0%, #2563EB 55%, #1D4ED8 100%);
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    /* Animasi halus */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+
+    /* Custom scrollbar ringan */
+    #aldc-app-root::-webkit-scrollbar {
+      width: 6px;
+    }
+    #aldc-app-root::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #aldc-app-root::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Efek tekan pada kartu */
+    .aldc-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .aldc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+      border-color: #BFDBFE;
+    }
+    .aldc-card:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- ROOT CONTAINER FULL-PAGE (MENUTUPI TEMPLATE BLOGGER)      -->
+  <!-- ========================================================= -->
+  <div id="aldc-app-root">
+    <div class="max-w-lg mx-auto min-h-screen bg-[#F4F7FC] relative shadow-2xl shadow-slate-900/10" style="padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));">
+
+      <!-- HEADER BIRU MELENGKUNG -->
+      <header class="aldc-header-bg text-white px-5 pt-5 pb-6 shadow-lg shadow-blue-900/15 relative">
+        <!-- Baris Atas: Logo & Aksi Kanan -->
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-3 cursor-pointer min-w-0" onclick="switchTab('home')">
+            <!-- Logo ALDC dari Google Drive dengan fallback -->
+            <div id="header-logo-wrap" class="w-11 h-11 rounded-2xl bg-white/95 p-1 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+              <img
+                src="https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w200"
+                alt="Logo ALDC"
+                class="w-full h-full object-contain rounded-xl"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1DyFN2lRmGHwINMmggDCtsyxXly69uHa_&sz=w200';"
+              />
+            </div>
+            <div class="min-w-0">
+              <div id="ui-app-name" class="font-heading text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight">ALDC APP</div>
+              <div id="ui-app-tagline" class="text-[11px] text-blue-100/90 font-medium mt-0.5 truncate">Belajar, Bertumbuh, dan Berprestasi</div>
+            </div>
+          </div>
+
+          <!-- Ikon Notifikasi -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="switchTab('notifikasi')" aria-label="Notifikasi" class="relative p-2.5 rounded-full bg-white/15 hover:bg-white/25 transition active:scale-95">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              <span id="notif-dot" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-amber-400 text-slate-900 text-[10px] font-extrabold rounded-full ring-2 ring-blue-700 flex items-center justify-center">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sapaan Statis (Disimpan langsung di Blogger agar tampil rapi & instan) -->
+        <div id="header-greeting-box" class="mb-5">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-semibold text-amber-200 tracking-wide mb-2">
+            <span>Assalamu'alaikum</span>
+          </div>
+          <h1 id="ui-greeting-title" class="font-heading text-[21px] sm:text-[23px] font-extrabold tracking-tight leading-snug text-white">
+            Selamat Datang, Ustadz &amp; Ustadzah!
+          </h1>
+          <p id="ui-greeting-subtitle" class="text-blue-100/90 text-[13px] leading-relaxed mt-1.5 font-normal">
+            Pusat akses cepat program belajar, layanan, dan arsip digital <span class="whitespace-nowrap font-medium text-white">Al-Ukhuwah</span> Learning Development Center.
+          </p>
+        </div>
+
+        <!-- Search Bar & Tombol Filter -->
+        <div id="header-search-box" class="relative">
+          <div class="flex items-center bg-white rounded-2xl shadow-lg shadow-blue-950/15 px-3.5 py-2.5">
+            <svg class="w-5 h-5 text-slate-400 shrink-0 mr-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input
+              id="global-search-input"
+              type="text"
+              placeholder="Cari tautan, program, atau arsip..."
+              oninput="handleSearch(this.value)"
+              class="w-full text-sm text-slate-700 placeholder-slate-400 bg-transparent focus:outline-none"
+            />
+            <button
+              id="btn-clear-search"
+              onclick="clearSearch()"
+              class="hidden text-slate-400 hover:text-slate-600 p-1 mr-1"
+              title="Hapus pencarian"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <button
+              onclick="toggleFilterModal()"
+              aria-label="Filter Kategori"
+              class="p-1.5 rounded-xl text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition relative"
+              title="Filter Kategori"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" />
+              </svg>
+              <span id="filter-active-dot" class="hidden absolute top-1 right-1 w-2 h-2 bg-blue-600 rounded-full"></span>
+            </button>
+          </div>
+
+          <!-- Chip Filter Aktif -->
+          <div id="active-filter-chip" class="hidden mt-2.5 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-full backdrop-blur-sm">
+              Kategori: <strong id="active-filter-label">Semua</strong>
+              <button onclick="setCategoryFilter('ALL')" class="ml-1 hover:text-amber-300">&times;</button>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NOTIFIKASI INSTALL PWA (Otomatis hilang jika sudah terinstall di HP) -->
+      <div id="pwa-install-banner" class="hidden mx-5 mt-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-600/20 animate-fade-up">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-white p-1 shrink-0 shadow-sm flex items-center justify-center">
+              <img
+                src="https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w128"
+                alt="Install ALDC"
+                class="w-full h-full object-contain rounded-lg"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1DyFN2lRmGHwINMmggDCtsyxXly69uHa_&sz=w128';"
+              />
+            </div>
+            <div class="min-w-0">
+              <div class="font-heading font-bold text-xs sm:text-sm leading-tight">Install Aplikasi ALDC</div>
+              <div class="text-[11px] text-blue-100 mt-0.5 truncate">Akses lebih cepat dari layar utama HP</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="triggerPwaInstall()"
+              class="px-3 py-1.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold shadow-sm transition active:scale-95"
+            >
+              Install
+            </button>
+            <button
+              type="button"
+              onclick="dismissPwaBanner()"
+              aria-label="Tutup notifikasi install"
+              class="p-1 rounded-lg text-blue-100 hover:text-white hover:bg-white/15 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANNER STATUS MODE PREVIEW (Hanya tampil jika IS_PREVIEW = true) -->
+      <div id="preview-banner" class="hidden mx-5 mt-3 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          <span><strong>Mode Preview:</strong> Menggunakan data contoh. Ubah <code class="font-mono bg-amber-100 px-1 rounded">IS_PREVIEW = false</code> saat deploy ke Blogger.</span>
+        </div>
+      </div>
+
+      <!-- KONTEN UTAMA -->
+      <main class="px-5 pt-5">
+
+        <!-- SKELETON / LOADING STATE -->
+        <div id="loading-view" class="space-y-3.5 animate-pulse">
+          <div class="h-5 w-40 bg-slate-200 rounded-lg"></div>
+          <div class="h-20 bg-white rounded-2xl border border-slate-100"></div>
+          <div class="h-20 bg-white rounded-2xl border border-slate-100"></div>
+          <div class="h-20 bg-white rounded-2xl border border-slate-100"></div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- TAB 1: HOME (PROGRAM UNGGULAN & ARSIP SHORTCUT)   -->
+        <!-- ================================================= -->
+        <section id="tab-home" class="hidden space-y-4 animate-fade-up">
+          <div class="flex items-center justify-between">
+            <h2 id="ui-home-section-title" class="font-heading font-extrabold text-slate-900 text-lg tracking-tight">
+              Program Unggulan
+            </h2>
+            <button
+              id="btn-toggle-all-links"
+              onclick="toggleShowAllLinks()"
+              class="text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 transition"
+            >
+              Lihat Semua
+            </button>
+          </div>
+
+          <!-- Daftar Kartu Link Utama -->
+          <div id="home-links-list" class="space-y-3"></div>
+
+          <!-- Kartu Akses Cepat Arsip Dokumentasi -->
+          <div
+            onclick="switchTab('arsip')"
+            class="aldc-card cursor-pointer rounded-2xl p-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20 flex items-center justify-between gap-3.5 mt-2"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-heading font-bold text-base leading-snug">Arsip Dokumentasi</div>
+                <div id="home-arsip-count" class="text-xs text-blue-100 mt-0.5 truncate">
+                  Telusuri folder &amp; dokumen kegiatan ALDC
+                </div>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- TAB 2: ARSIP DOKUMENTASI (NESTED FOLDER)          -->
+        <!-- ================================================= -->
+        <section id="tab-arsip" class="hidden space-y-4 animate-fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-heading font-extrabold text-slate-900 text-lg tracking-tight">Arsip Dokumentasi</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Ketuk folder untuk membuka subfolder atau file</p>
+            </div>
+            <button
+              id="btn-arsip-back"
+              onclick="navigateArsipUp()"
+              class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition shrink-0"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Kembali
+            </button>
+          </div>
+
+          <!-- Breadcrumb Jalur Folder -->
+          <div id="arsip-breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs bg-white px-3.5 py-2.5 rounded-2xl border border-slate-100 shadow-xs">
+            <button onclick="openFolder('ROOT')" class="font-semibold text-blue-600">Arsip Utama</button>
+          </div>
+
+          <!-- Daftar Folder & File Arsip -->
+          <div id="arsip-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- TAB 3: NOTIFIKASI & PENGUMUMAN                    -->
+        <!-- ================================================= -->
+        <section id="tab-notifikasi" class="hidden space-y-4 animate-fade-up">
+          <div>
+            <h2 class="font-heading font-extrabold text-slate-900 text-lg tracking-tight">Notifikasi</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pengumuman &amp; informasi terbaru dari ALDC</p>
+          </div>
+          <div id="notifikasi-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- TAB 4: PROFIL LEMBAGA & AKSES ADMIN               -->
+        <!-- ================================================= -->
+        <section id="tab-profil" class="hidden space-y-4 animate-fade-up">
+          <!-- Kartu Identitas Utama ALDC -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-blue-50 p-1.5 flex items-center justify-center shrink-0 border border-blue-100 shadow-xs">
+                <img
+                  src="https://lh3.googleusercontent.com/d/1DyFN2lRmGHwINMmggDCtsyxXly69uHa_=w200"
+                  alt="Logo ALDC"
+                  class="w-full h-full object-contain rounded-xl"
+                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1DyFN2lRmGHwINMmggDCtsyxXly69uHa_&sz=w200';"
+                />
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider mb-1">Profil Lembaga</span>
+                <h2 id="ui-about-title" class="font-heading font-extrabold text-slate-900 text-lg leading-tight">Tentang ALDC</h2>
+                <p id="ui-about-tagline" class="text-xs text-slate-500 mt-0.5">Pendidikan &amp; Pembelajaran Inklusif</p>
+              </div>
+            </div>
+
+            <!-- Statistik Ringkas Otomatis -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-100">
+                <div id="stat-links-count" class="font-heading font-extrabold text-blue-600 text-base">0</div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-0.5">Tautan Utama</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-100">
+                <div id="stat-arsip-count" class="font-heading font-extrabold text-amber-600 text-base">0</div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-0.5">Item Arsip</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-2.5 text-center border border-slate-100">
+                <div id="stat-notif-count" class="font-heading font-extrabold text-emerald-600 text-base">0</div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-0.5">Pengumuman</div>
+              </div>
+            </div>
+
+            <p id="ui-about-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Pusat pendidikan dan pembelajaran inklusif.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a
+                id="ui-btn-wa"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold text-center transition shadow-sm flex items-center justify-center gap-1.5"
+              >
+                <span>Hubungi WhatsApp</span>
+              </a>
+              <a
+                id="ui-btn-web"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold text-center transition flex items-center justify-center gap-1.5"
+              >
+                <span>Kunjungi Website</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kartu Visi & Misi -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3.5">
+            <div>
+              <h3 class="font-heading font-bold text-slate-900 text-sm flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">V</span>
+                Visi Lembaga
+              </h3>
+              <p id="ui-visi" class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1.5 pl-8">
+                Mewujudkan generasi pembelajar yang inklusif, berakhlak Qur'ani, mandiri, dan berprestasi.
+              </p>
+            </div>
+            <div class="border-t border-slate-100 pt-3">
+              <h3 class="font-heading font-bold text-slate-900 text-sm flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs font-bold">M</span>
+                Misi Lembaga
+              </h3>
+              <p id="ui-misi" class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1.5 pl-8 whitespace-pre-line">
+                Menyelenggarakan bimbingan belajar dan tahfidz inklusif yang ramah anak, mendorong budaya literasi &amp; penerbitan karya, serta melatih jiwa kepemimpinan siswa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kartu Informasi Kontak & Jam Layanan -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+            <h3 class="font-heading font-bold text-slate-900 text-sm">Informasi &amp; Layanan</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-700">Alamat</div>
+                  <div id="ui-about-address" class="text-slate-500 mt-0.5">Yogyakarta, Indonesia</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-700">Jam Operasional</div>
+                  <div id="ui-jam-operasional" class="text-slate-500 mt-0.5">Senin – Sabtu, 08.00 – 17.00 WIB</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-700">Email Resmi</div>
+                  <div id="ui-email" class="text-slate-500 mt-0.5">info@aldc.id</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-700">Media Sosial</div>
+                  <div id="ui-instagram" class="text-slate-500 mt-0.5">@aldc.official</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOTAK LOGIN ADMIN -->
+          <div id="auth-card-guest" class="hidden bg-white rounded-3xl p-5 shadow-sm border border-blue-100">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-heading font-bold text-slate-900 text-sm">Login Administrator</h3>
+                <p class="text-[11px] text-slate-500">Masuk untuk mengelola link, arsip &amp; notifikasi</p>
+              </div>
+              <button onclick="hideAdminLoginBox()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-base">&times;</button>
+            </div>
+
+            <div id="preview-login-hint" class="hidden mb-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 text-[11px]">
+              <strong>Preview Login:</strong> username <code class="font-mono">admin</code> &bull; password <code class="font-mono">edudigital</code>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Username</label>
+                <input id="login-username" type="text" required placeholder="Masukkan username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Password</label>
+                <input id="login-password" type="password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+              <button id="btn-login-submit" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition">
+                Masuk
+              </button>
+            </form>
+          </div>
+
+          <!-- KARTU STATUS LOGIN & TOMBOL LOGOUT -->
+          <div id="auth-card-logged" class="hidden bg-white rounded-3xl p-4 shadow-sm border border-emerald-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span id="logged-user-name" class="font-heading font-bold text-slate-900 text-sm truncate">Administrator</span>
+                <span id="logged-role-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Admin</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Sesi pengelolaan aktif</div>
+            </div>
+            <button
+              onclick="handleLogout()"
+              class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition shrink-0"
+            >
+              Logout
+            </button>
+          </div>
+
+          <!-- PANEL DASHBOARD ADMIN (TAMBAH, EDIT, HAPUS) -->
+          <div id="admin-dashboard-panel" class="hidden bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-slate-900 text-base">Panel Kelola Data</h3>
+              <button onclick="refreshAllData()" class="text-xs font-semibold text-blue-600 hover:underline">Muat Ulang</button>
+            </div>
+
+            <!-- Subtab Admin -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+              <button id="admtab-links" onclick="switchAdminSubtab('links')" class="py-2 text-xs font-semibold rounded-lg bg-white text-blue-600 shadow-sm transition">Link Utama</button>
+              <button id="admtab-arsip" onclick="switchAdminSubtab('arsip')" class="py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">Arsip</button>
+              <button id="admtab-notif" onclick="switchAdminSubtab('notif')" class="py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">Notifikasi</button>
+            </div>
+
+            <!-- PANE 1: KELOLA LINK UTAMA -->
+            <div id="admin-pane-links" class="space-y-4">
+              <form onsubmit="submitLinkForm(event)" class="space-y-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+                <div id="form-link-title" class="text-xs font-bold text-slate-800">+ Tambah Link Utama</div>
+                <input id="f-link-id" type="hidden" />
+                <input id="f-link-judul" type="text" required placeholder="Judul (cth: Bimbel ALDC)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <input id="f-link-sub" type="text" required placeholder="Subjudul singkat" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="f-link-kat" type="text" required placeholder="Kategori" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                  <select id="f-link-ikon" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500">
+                    <option value="quran">Ikon: Al-Qur'an</option>
+                    <option value="bimbel">Ikon: Bimbel</option>
+                    <option value="buku">Ikon: Buku</option>
+                    <option value="piala">Ikon: Piala</option>
+                    <option value="inklusi">Ikon: Pendidikan Inklusi</option>
+                    <option value="link">Ikon: Tautan Umum</option>
+                  </select>
+                </div>
+                <input id="f-link-url" type="url" placeholder="https://... (kosongkan jika belum tersedia)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <div class="flex gap-2">
+                  <button id="btn-submit-link" type="submit" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Simpan Link</button>
+                  <button id="btn-cancel-edit-link" type="button" onclick="cancelEditLink()" class="hidden px-3 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300 transition">Batal</button>
+                </div>
+              </form>
+              <div id="admin-list-links" class="space-y-2"></div>
+            </div>
+
+            <!-- PANE 2: KELOLA ARSIP -->
+            <div id="admin-pane-arsip" class="hidden space-y-4">
+              <form onsubmit="submitArsipForm(event)" class="space-y-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+                <div id="form-arsip-title" class="text-xs font-bold text-slate-800">+ Tambah Folder / File Arsip</div>
+                <input id="f-arsip-id" type="hidden" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="f-arsip-tipe" onchange="toggleArsipUrlInput()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500">
+                    <option value="Folder">Tipe: Folder</option>
+                    <option value="Link">Tipe: Link File</option>
+                  </select>
+                  <select id="f-arsip-parent" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500">
+                    <option value="ROOT">Lokasi: Folder Utama (ROOT)</option>
+                  </select>
+                </div>
+                <input id="f-arsip-nama" type="text" required placeholder="Nama Folder atau File" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <input id="f-arsip-desc" type="text" placeholder="Deskripsi singkat" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <input id="f-arsip-url" type="url" placeholder="https://... (khusus Tipe Link File)" class="hidden w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <div class="flex gap-2">
+                  <button id="btn-submit-arsip" type="submit" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Simpan ke Arsip</button>
+                  <button id="btn-cancel-edit-arsip" type="button" onclick="cancelEditArsip()" class="hidden px-3 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300 transition">Batal</button>
+                </div>
+              </form>
+              <div id="admin-list-arsip" class="space-y-2"></div>
+            </div>
+
+            <!-- PANE 3: KELOLA NOTIFIKASI -->
+            <div id="admin-pane-notif" class="hidden space-y-4">
+              <form onsubmit="submitNotifForm(event)" class="space-y-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+                <div id="form-notif-title" class="text-xs font-bold text-slate-800">+ Kirim Notifikasi Baru</div>
+                <input id="f-notif-id" type="hidden" />
+                <input id="f-notif-judul" type="text" required placeholder="Judul Pengumuman" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <textarea id="f-notif-pesan" rows="2" required placeholder="Isi pesan pengumuman..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500"></textarea>
+                <input id="f-notif-url" type="url" placeholder="Link terkait (opsional)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+                <div class="flex gap-2">
+                  <button id="btn-submit-notif" type="submit" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Publikasikan</button>
+                  <button id="btn-cancel-edit-notif" type="button" onclick="cancelEditNotif()" class="hidden px-3 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300 transition">Batal</button>
+                </div>
+              </form>
+              <div id="admin-list-notif" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Footer Profil & Tombol Akses Admin (Rapi & Mudah Diakses) -->
+          <div id="admin-access-footer" class="pt-2 pb-2 text-center space-y-1.5">
+            <div class="text-[11px] text-slate-400">&copy; 2026 ALDC &bull; Pendidikan &amp; Pembelajaran Inklusif</div>
+            <button
+              type="button"
+              onclick="revealAdminLoginBox()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Akses Admin</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ================================================= -->
+      <!-- FLOATING BOTTOM NAVIGATION BAR (PILL-SHAPED)      -->
+      <!-- ================================================= -->
+      <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2.5rem)] max-w-[440px] z-[999999] bg-white/95 backdrop-blur-md rounded-full shadow-xl shadow-slate-900/12 border border-slate-100 px-3 py-2.5 grid grid-cols-4 items-center">
+        <button id="nav-home" onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-0.5 text-blue-600 transition relative">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+          </svg>
+          <span class="text-[11px] font-semibold">Home</span>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-blue-600 mt-0.5"></span>
+        </button>
+
+        <button id="nav-arsip" onclick="switchTab('arsip')" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-600 transition relative">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+          <span class="text-[11px] font-medium">Arsip</span>
+          <span class="nav-dot hidden w-1.5 h-1.5 rounded-full bg-blue-600 mt-0.5"></span>
+        </button>
+
+        <button id="nav-notifikasi" onclick="switchTab('notifikasi')" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-600 transition relative">
+          <div class="relative">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="nav-notif-badge" class="hidden absolute -top-1 -right-1.5 min-w-[16px] h-[16px] px-1 bg-amber-400 text-slate-900 text-[9px] font-extrabold rounded-full flex items-center justify-center">1</span>
+          </div>
+          <span class="text-[11px] font-medium">Notifikasi</span>
+          <span class="nav-dot hidden w-1.5 h-1.5 rounded-full bg-blue-600 mt-0.5"></span>
+        </button>
+
+        <button id="nav-profil" onclick="switchTab('profil')" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-600 transition relative">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span class="text-[11px] font-medium">Profil</span>
+          <span class="nav-dot hidden w-1.5 h-1.5 rounded-full bg-blue-600 mt-0.5"></span>
+        </button>
+      </nav>
+
+      <!-- ================================================= -->
+      <!-- MODAL FILTER KATEGORI                             -->
+      <!-- ================================================= -->
+      <div id="filter-modal" class="hidden fixed inset-0 z-[1000001] bg-slate-900/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4" onclick="if(event.target === this) closeFilterModal()">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-fade-up">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="font-heading font-bold text-slate-900 text-base">Filter Kategori</h3>
+            <button onclick="closeFilterModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-lg">&times;</button>
+          </div>
+          <div id="filter-options-list" class="flex flex-wrap gap-2 mb-4"></div>
+          <button onclick="closeFilterModal()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">Tutup</button>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- MODAL POP-UP NOTIFIKASI BELUM DIBACA              -->
+      <!-- ================================================= -->
+      <div id="notif-popup-modal" class="hidden fixed inset-0 z-[1000003] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-fade-up border border-blue-100">
+          <div class="flex items-center justify-between mb-3">
+            <div class="inline-flex items-center gap-2 text-blue-600">
+              <span class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider">Pengumuman Baru</span>
+            </div>
+            <span id="popup-notif-date" class="text-[11px] text-slate-400 font-medium"></span>
+          </div>
+          <h3 id="popup-notif-title" class="font-heading font-bold text-slate-900 text-base leading-snug mb-1.5"></h3>
+          <p id="popup-notif-msg" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+          <div id="popup-notif-link-wrap" class="hidden mb-3">
+            <a id="popup-notif-link" href="#" target="_blank" rel="noopener noreferrer" onclick="acknowledgePopupNotif()" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-blue-50 text-blue-700 font-semibold text-xs hover:bg-blue-100 transition">
+              Buka Tautan Terkait
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+          <button onclick="acknowledgePopupNotif()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition">
+            Mengerti &amp; Tutup
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- MODAL POP-UP LINK BELUM TERSEDIA (RAMAH & SOPAN)  -->
+      <!-- ================================================= -->
+      <div id="empty-link-modal" class="hidden fixed inset-0 z-[1000003] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeEmptyLinkModal()">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-up border border-blue-100 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-xs">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold uppercase tracking-wider mb-2">Informasi Layanan</span>
+          <h3 class="font-heading font-extrabold text-slate-900 text-lg leading-snug mb-2">
+            Tautan Sedang Disiapkan
+          </h3>
+          <p id="empty-link-modal-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+            Mohon maaf, tautan untuk layanan ini saat ini belum tersedia atau sedang dalam tahap pembaruan oleh tim ALDC. Silakan coba kembali beberapa saat lagi ya.
+          </p>
+          <div class="space-y-2">
+            <button
+              type="button"
+              onclick="closeEmptyLinkModal()"
+              class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition"
+            >
+              Baik, Mengerti
+            </button>
+            <a
+              id="empty-link-wa-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="closeEmptyLinkModal()"
+              class="hidden w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+            >
+              <span>Butuh Bantuan? Hubungi Admin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- MODAL KONFIRMASI HAPUS (TANPA confirm() BAWAAN)   -->
+      <!-- ================================================= -->
+      <div id="confirm-modal" class="hidden fixed inset-0 z-[1000001] bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-fade-up">
+          <h3 class="font-heading font-bold text-slate-900 text-base mb-1.5">Konfirmasi Hapus</h3>
+          <p id="confirm-modal-msg" class="text-sm text-slate-600 mb-5">Apakah Anda yakin ingin menghapus item ini?</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition">Batal</button>
+            <button id="btn-confirm-yes" class="py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition">Ya, Hapus</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- MODAL PANDUAN INSTALL PWA KHUSUS iPHONE / iOS     -->
+      <!-- ================================================= -->
+      <div id="ios-install-modal" class="hidden fixed inset-0 z-[1000003] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeIosInstallModal()">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-up border border-blue-100">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-heading font-extrabold text-slate-900 text-base">Install ALDC di iPhone</h3>
+            <button onclick="closeIosInstallModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-lg">&times;</button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Untuk memasang aplikasi <strong>ALDC APP</strong> di layar utama iPhone/iPad Anda, ikuti 2 langkah mudah berikut melalui browser <strong>Safari</strong>:
+          </p>
+          <ol class="space-y-3 text-xs text-slate-700 mb-5">
+            <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+              <span>Ketuk ikon <strong>Bagikan (Share)</strong> berbentuk kotak dengan panah ke atas di bagian bawah layar Safari.</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+              <span>Geser ke bawah lalu pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>, kemudian ketuk <strong>Tambah</strong>.</span>
+            </li>
+          </ol>
+          <button onclick="closeIosInstallModal()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+            Baik, Mengerti
+          </button>
+        </div>
+      </div>
+
+      <!-- TOAST NOTIFIKASI -->
+      <div id="toast-box" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[1000002] px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
+        <span id="toast-text">Berhasil</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // KONFIGURASI APLIKASI
+    // UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
+    // =========================================================
+    const IS_PREVIEW = false; // Set default true untuk Canvas
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyw6ZQUTbzRWf8qruAIcH5hRIjTdVTnGKrusUBEiVwR-0GccrcoEwYZ3eJ_HU_DpSya/exec";
+
+    // =========================================================
+    // STATE APLIKASI
+    // =========================================================
+    let appState = {
+      activeTab: 'home',
+      searchQuery: '',
+      selectedCategory: 'ALL',
+      showAllLinks: false,
+      currentFolderId: 'ROOT',
+      user: null,
+      pengaturan: {},
+      links: [],
+      arsip: [],
+      notifikasi: [],
+      readNotifIds: [],
+      activePopupNotifId: null
+    };
+
+    let pendingDeleteCallback = null;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    let deferredPwaPrompt = null;
+
+    // =========================================================
+    // PWA (PROGRESSIVE WEB APP): SERVICE WORKER & INSTALL PROMPT
+    // =========================================================
+    function isAppInstalled() {
+      return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true ||
+        document.referrer.includes('android-app://')
+      );
+    }
+
+    function isIosDevice() {
+      return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    }
+
+    function initPwaSupport() {
+      // Jika sudah terinstall / dibuka dari layar utama HP, pastikan banner hilang
+      if (isAppInstalled()) {
+        hidePwaBanner();
+        return;
+      }
+
+      // Registrasi Service Worker saat berjalan di domain HTTPS (Vercel)
+      if (!IS_PREVIEW && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      // Tangkap event install bawaan Android / Chrome / Edge
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        if (!isAppInstalled() && !sessionStorage.getItem('aldc_pwa_dismissed')) {
+          showPwaBanner();
+        }
+      });
+
+      // Otomatis sembunyikan banner segera setelah pengguna selesai menginstall
+      window.addEventListener('appinstalled', () => {
+        deferredPwaPrompt = null;
+        hidePwaBanner();
+        showToast('Aplikasi ALDC berhasil diinstall di perangkat Anda!');
+      });
+
+      // Untuk pengguna iPhone/iPad (Safari) atau saat Mode Preview di Canvas
+      if (!sessionStorage.getItem('aldc_pwa_dismissed')) {
+        if (isIosDevice() || IS_PREVIEW) {
+          showPwaBanner();
+        }
+      }
+    }
+
+    function showPwaBanner() {
+      if (isAppInstalled()) return;
+      const banner = document.getElementById('pwa-install-banner');
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function hidePwaBanner() {
+      const banner = document.getElementById('pwa-install-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function dismissPwaBanner() {
+      sessionStorage.setItem('aldc_pwa_dismissed', '1');
+      hidePwaBanner();
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          hidePwaBanner();
+          showToast('Memasang Aplikasi ALDC...');
+        }
+        deferredPwaPrompt = null;
+        return;
+      }
+
+      if (isIosDevice()) {
+        const modal = document.getElementById('ios-install-modal');
+        if (modal) modal.classList.remove('hidden');
+        return;
+      }
+
+      if (IS_PREVIEW) {
+        showToast('Mode Preview: Tombol Install akan memunculkan pop-up install otomatis saat dibuka di HP (Vercel).');
+      } else {
+        showToast('Ketuk menu browser (⋮) lalu pilih "Tambahkan ke layar utama / Install App".');
+      }
+    }
+
+    function closeIosInstallModal() {
+      const modal = document.getElementById('ios-install-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================
+    // FIX FULL-PAGE BLOGGER DI LAPTOP/DESKTOP & HP
+    // Memindahkan #aldc-app-root langsung ke <body> agar tidak
+    // terjebak stacking-context / sidebar template Blogger.
+    // =========================================================
+    function mountFullPageOnBlogger() {
+      const root = document.getElementById('aldc-app-root');
+      if (!root) return;
+      if (root.parentElement !== document.body) {
+        document.body.appendChild(root);
+      }
+      Array.from(document.body.children).forEach(el => {
+        if (el.id !== 'aldc-app-root' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+
+    // =========================================================
+    // DATA DUMMY UNTUK MODE PREVIEW
+    // =========================================================
+    const DUMMY_DATA = {
+      pengaturan: {
+        app_name: "ALDC",
+        app_tagline: "Pendidikan & Pembelajaran Inklusif",
+        greeting_title: "Halo, Selamat Datang!",
+        greeting_subtitle: "Siap belajar dan bertumbuh hari ini?",
+        section_home_title: "Program Unggulan",
+        about_title: "Tentang ALDC",
+        about_desc: "ALDC adalah pusat pendidikan dan pembelajaran inklusif yang mendampingi tumbuh kembang siswa melalui program Al-Qur'an, bimbingan belajar terpadu, penerbitan buku, dan kepemimpinan siswa.",
+        visi: "Mewujudkan generasi pembelajar yang inklusif, berakhlak Qur'ani, mandiri, dan berprestasi.",
+        misi: "1. Menyelenggarakan bimbingan belajar & tahfidz inklusif yang ramah anak.\n2. Mendorong budaya literasi dan penerbitan karya siswa.\n3. Melatih jiwa kepemimpinan dan kemandirian peserta didik.",
+        jam_operasional: "Senin – Sabtu, 08.00 – 17.00 WIB",
+        email: "info@aldc.id",
+        instagram: "@aldc.official",
+        whatsapp_url: "https://wa.me/6281234567890",
+        website_url: "https://aldc.id",
+        alamat: "Yogyakarta, Indonesia"
+      },
+      links: [
+        {
+          ID: "LNK-01",
+          Judul: "Tahsin dan Tahfidz Qur'an Inklusi",
+          Subjudul: "Tahsin & Hafalan Al-Qur'an",
+          Kategori: "Al-Qur'an",
+          Link_Tujuan: "https://drive.google.com",
+          Ikon: "quran",
+          Unggulan: "Ya",
+          Urutan: 1,
+          Status: "Aktif"
+        },
+        {
+          ID: "LNK-02",
+          Judul: "Bimbel ALDC",
+          Subjudul: "Bimbingan Belajar Terpadu",
+          Kategori: "Akademik",
+          Link_Tujuan: "https://drive.google.com",
+          Ikon: "bimbel",
+          Unggulan: "Ya",
+          Urutan: 2,
+          Status: "Aktif"
+        },
+        {
+          ID: "LNK-03",
+          Judul: "Penerbitan Buku",
+          Subjudul: "Cetak & Terbitkan Karya",
+          Kategori: "Literasi",
+          Link_Tujuan: "https://drive.google.com",
+          Ikon: "buku",
+          Unggulan: "Ya",
+          Urutan: 3,
+          Status: "Aktif"
+        },
+        {
+          ID: "LNK-04",
+          Judul: "School Leader",
+          Subjudul: "Pelatihan Kepemimpinan Siswa",
+          Kategori: "Kepemimpinan",
+          Link_Tujuan: "https://drive.google.com",
+          Ikon: "piala",
+          Unggulan: "Ya",
+          Urutan: 4,
+          Status: "Aktif"
+        },
+        {
+          ID: "LNK-05",
+          Judul: "Pendidikan Inklusi",
+          Subjudul: "Layanan & Pendampingan Inklusif",
+          Kategori: "Inklusi",
+          Link_Tujuan: "https://drive.google.com",
+          Ikon: "inklusi",
+          Unggulan: "Ya",
+          Urutan: 5,
+          Status: "Aktif"
+        }
+      ],
+      arsip: [
+        { ID: "FLD-01", Parent_ID: "ROOT", Nama: "Dokumentasi Kegiatan 2026", Deskripsi: "Kumpulan foto & video kegiatan", Tipe: "Folder", Link_Tujuan: "", Urutan: 1, Status: "Aktif" },
+        { ID: "FLD-02", Parent_ID: "ROOT", Nama: "Arsip Administrasi & Kurikulum", Deskripsi: "Modul, silabus, dan panduan guru", Tipe: "Folder", Link_Tujuan: "", Urutan: 2, Status: "Aktif" },
+        { ID: "FLD-03", Parent_ID: "ROOT", Nama: "Galeri Penerbitan Buku", Deskripsi: "Katalog & arsip karya siswa", Tipe: "Folder", Link_Tujuan: "", Urutan: 3, Status: "Aktif" },
+        { ID: "FLD-01A", Parent_ID: "FLD-01", Nama: "Semester 1 (Jan - Jun)", Deskripsi: "Folder dokumentasi semester 1", Tipe: "Folder", Link_Tujuan: "", Urutan: 1, Status: "Aktif" },
+        { ID: "FLD-01B", Parent_ID: "FLD-01", Nama: "Wisuda Tahfidz Inklusi", Deskripsi: "Folder foto & video wisuda", Tipe: "Folder", Link_Tujuan: "", Urutan: 2, Status: "Aktif" },
+        { ID: "DOC-01", Parent_ID: "FLD-01A", Nama: "Album Foto Pembukaan Bimbel", Deskripsi: "Google Drive - Dokumentasi HD", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" },
+        { ID: "DOC-02", Parent_ID: "FLD-01A", Nama: "Video Profil Kelas Tahsin", Deskripsi: "Rekaman kegiatan belajar", Tipe: "Link", Link_Tujuan: "https://youtube.com", Urutan: 2, Status: "Aktif" },
+        { ID: "DOC-03", Parent_ID: "FLD-01B", Nama: "Foto Bersama Wisudawan", Deskripsi: "Folder Drive Wisuda 2026", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" },
+        { ID: "DOC-04", Parent_ID: "FLD-02", Nama: "Panduan Pembelajaran Inklusif (PDF)", Deskripsi: "Dokumen resmi kurikulum ALDC", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" },
+        { ID: "DOC-05", Parent_ID: "FLD-03", Nama: "Katalog Buku Terbitan 2026", Deskripsi: "Daftar buku karya siswa ALDC", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" }
+      ],
+      notifikasi: [
+        {
+          ID: "NTF-01",
+          Judul: "Pembaruan Folder Arsip Dokumentasi",
+          Pesan: "Seluruh foto kegiatan Semester 1 dan Wisuda Tahfidz kini dapat diakses melalui menu Arsip.",
+          Tanggal: "2026-12-24",
+          Link_Terkait: "",
+          Status: "Aktif"
+        },
+        {
+          ID: "NTF-02",
+          Judul: "Pendaftaran Bimbel ALDC Dibuka",
+          Pesan: "Silakan akses tautan Bimbel ALDC di halaman utama untuk informasi jadwal terbaru.",
+          Tanggal: "2026-12-20",
+          Link_Terkait: "https://drive.google.com",
+          Status: "Aktif"
+        }
+      ]
+    };
+
+    // =========================================================
+    // ILUSTRASI SVG BAWAAN (SESUAI GAMBAR REFERENSI)
+    // =========================================================
+    function getProgramIconHTML(iconValue) {
+      const val = String(iconValue || '').trim();
+      if (val.startsWith('http://') || val.startsWith('https://')) {
+        return `<img src="${escapeHtml(val)}" alt="Ikon" class="w-14 h-14 object-contain rounded-xl shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/64x64/EFF6FF/2563EB?text=ALDC';" />`;
+      }
+
+      const key = val.toLowerCase();
+      if (key === 'quran') {
+        return `
+          <div class="w-14 h-14 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
+              <circle cx="32" cy="24" r="18" fill="#FEF3C7" opacity="0.7"/>
+              <path d="M18 54L32 42L46 54" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 39L32 45L50 39" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+              <path d="M10 35C10 35 20 30 32 37C44 30 54 35 54 35L49 20C49 20 40 17 32 23C24 17 15 20 15 20L10 35Z" fill="#FFFBEB" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M32 23V37" stroke="#D97706" stroke-width="2"/>
+              <path d="M32 10L33.5 13.5L37 15L33.5 16.5L32 20L30.5 16.5L27 15L30.5 13.5L32 10Z" fill="#F59E0B"/>
+            </svg>
+          </div>`;
+      }
+      if (key === 'bimbel') {
+        return `
+          <div class="w-14 h-14 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
+              <rect x="10" y="40" width="38" height="10" rx="3" fill="#4F46E5"/>
+              <rect x="12" y="32" width="36" height="9" rx="3" fill="#F59E0B"/>
+              <rect x="14" y="25" width="34" height="8" rx="3" fill="#10B981"/>
+              <path d="M32 10L52 18L32 26L12 18L32 10Z" fill="#334155"/>
+              <path d="M21 21V28C21 28 26 31 32 31C38 31 43 28 43 28V21" fill="#475569"/>
+              <path d="M48 20V30" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M51 28L41 48L38 52L43 50L54 30L51 28Z" fill="#FB923C" stroke="#C2410C" stroke-width="1.2"/>
+            </svg>
+          </div>`;
+      }
+      if (key === 'buku') {
+        return `
+          <div class="w-14 h-14 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
+              <rect x="24" y="10" width="26" height="34" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M29 18H45M29 24H45M29 30H41" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+              <rect x="10" y="18" width="28" height="36" rx="4" transform="rotate(-8 10 18)" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+              <rect x="15" y="24" width="16" height="10" rx="2" transform="rotate(-8 15 24)" fill="#FEF3C7"/>
+              <path d="M52 24L38 46L35 53L42 49L56 27L52 24Z" fill="#1E3A8A" stroke="#F59E0B" stroke-width="1.5"/>
+            </svg>
+          </div>`;
+      }
+      if (key === 'piala') {
+        return `
+          <div class="w-14 h-14 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
+              <path d="M18 14H46V26C46 34 40 40 32 40C24 40 18 34 18 26V14Z" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+              <path d="M18 18H11C11 26 14 30 19 30" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M46 18H53C53 26 50 30 45 30" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+              <rect x="28" y="40" width="8" height="9" fill="#D97706"/>
+              <rect x="20" y="49" width="24" height="6" rx="2" fill="#1E293B"/>
+              <path d="M32 19L34 23.5L39 24L35.2 27.2L36.3 32L32 29.4L27.7 32L28.8 27.2L25 24L30 23.5L32 19Z" fill="#FFFBEB"/>
+            </svg>
+          </div>`;
+      }
+      if (key === 'inklusi') {
+        return `
+          <div class="w-14 h-14 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
+              <circle cx="32" cy="32" r="24" fill="#ECFDF5"/>
+              <circle cx="22" cy="24" r="5" fill="#3B82F6"/>
+              <circle cx="42" cy="24" r="5" fill="#F59E0B"/>
+              <circle cx="32" cy="19" r="5.5" fill="#10B981"/>
+              <path d="M14 42C14 36 18 33 22 33C25 33 27 34.5 28.5 36.5" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 42C50 36 46 33 42 33C39 33 37 34.5 35.5 36.5" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+              <path d="M23 45C23 37.5 27 33 32 33C37 33 41 37.5 41 45" fill="#10B981" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+              <path d="M32 45L28.5 41.8C27.2 40.6 27.2 38.7 28.5 37.6C29.7 36.6 31.3 37 32 38.2C32.7 37 34.3 36.6 35.5 37.6C36.8 38.7 36.8 40.6 35.5 41.8L32 45Z" fill="#FFFBEB"/>
+            </svg>
+          </div>`;
+      }
+      return `
+        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+        </div>`;
+    }
+
+    // =========================================================
+    // INISIALISASI APLIKASI
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      mountFullPageOnBlogger();
+      initPwaSupport();
+
+      if (IS_PREVIEW) {
+        document.getElementById('preview-banner').classList.remove('hidden');
+        document.getElementById('preview-login-hint').classList.remove('hidden');
+      }
+
+      // Muat daftar notifikasi yang sudah dibaca dari localStorage
+      try {
+        const savedReads = localStorage.getItem('aldc_read_notifs');
+        if (savedReads) appState.readNotifIds = JSON.parse(savedReads);
+      } catch (e) {}
+
+      // Pulihkan sesi login jika ada
+      try {
+        const savedUser = sessionStorage.getItem('aldc_user');
+        if (savedUser) {
+          appState.user = JSON.parse(savedUser);
+        }
+      } catch (e) {}
+
+      // Jika URL mengandung #admin, langsung buka form login di Profil
+      if (window.location.hash === '#admin' && !appState.user) {
+        switchTab('profil');
+        revealAdminLoginBox();
+      }
+
+      // Pintasan keyboard Ctrl + Shift + A di laptop untuk membuka Login Admin
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          switchTab('profil');
+          if (!appState.user) revealAdminLoginBox();
+        }
+      });
+
+      updateAuthUI();
+      refreshAllData();
+    });
+
+    // =========================================================
+    // KOMUNIKASI BACKEND GAS / DATA PREVIEW
+    // =========================================================
+    async function refreshAllData() {
+      showLoading(true);
+      try {
+        if (IS_PREVIEW) {
+          await new Promise(r => setTimeout(r, 250));
+          appState.pengaturan = { ...DUMMY_DATA.pengaturan };
+          appState.links = JSON.parse(JSON.stringify(DUMMY_DATA.links));
+          appState.arsip = JSON.parse(JSON.stringify(DUMMY_DATA.arsip));
+          appState.notifikasi = JSON.parse(JSON.stringify(DUMMY_DATA.notifikasi));
+        } else {
+          const res = await fetch(`${GAS_URL}?action=getInitialData`);
+          const json = await res.json();
+          if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
+          appState.pengaturan = json.data.pengaturan || {};
+          appState.links = json.data.links || [];
+          appState.arsip = json.data.arsip || [];
+          appState.notifikasi = json.data.notifikasi || [];
+        }
+
+        applyPengaturanUI();
+        renderHomeLinks();
+        renderArsip();
+        renderNotifikasi();
+        checkUnreadNotifPopup();
+        renderAdminLists();
+      } catch (err) {
+        showToast('Gagal memuat data: ' + err.message);
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    async function callGasPost(payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    // =========================================================
+    // RENDER PENGATURAN DARI GOOGLE SHEETS
+    // (Teks header disimpan statis di Blogger agar tidak terpengaruh sheet)
+    // =========================================================
+    function applyPengaturanUI() {
+      const p = appState.pengaturan;
+      setText('ui-home-section-title', p.section_home_title || 'Program Unggulan');
+      setText('ui-about-title', p.about_title || 'Tentang ALDC');
+      setText('ui-about-tagline', p.app_tagline || 'Belajar, Bertumbuh, dan Berprestasi');
+      setText('ui-about-desc', p.about_desc || 'Pusat pendidikan dan pembelajaran inklusif.');
+      setText('ui-visi', p.visi || 'Mewujudkan generasi pembelajar yang inklusif, berakhlak Qur\'ani, mandiri, dan berprestasi.');
+      setText('ui-misi', p.misi || 'Menyelenggarakan pembelajaran inklusif, budaya literasi, dan pembinaan kepemimpinan siswa.');
+      setText('ui-jam-operasional', p.jam_operasional || 'Senin – Sabtu, 08.00 – 17.00 WIB');
+      setText('ui-email', p.email || 'info@aldc.id');
+      setText('ui-instagram', p.instagram || '@aldc.official');
+      setText('ui-about-address', p.alamat || 'Indonesia');
+
+      const waBtn = document.getElementById('ui-btn-wa');
+      const webBtn = document.getElementById('ui-btn-web');
+      if (waBtn && p.whatsapp_url) waBtn.href = p.whatsapp_url;
+      if (webBtn && p.website_url) webBtn.href = p.website_url;
+
+      const activeLinks = appState.links.filter(i => String(i.Status || 'Aktif').toLowerCase() === 'aktif');
+      const activeArsip = appState.arsip.filter(i => String(i.Status || 'Aktif').toLowerCase() === 'aktif');
+      const activeNotif = appState.notifikasi.filter(i => String(i.Status || 'Aktif').toLowerCase() === 'aktif');
+      const rootFolders = activeArsip.filter(i => i.Parent_ID === 'ROOT');
+
+      setText('home-arsip-count', `${rootFolders.length} folder utama tersedia untuk ditelusuri`);
+      setText('stat-links-count', String(activeLinks.length));
+      setText('stat-arsip-count', String(activeArsip.length));
+      setText('stat-notif-count', String(activeNotif.length));
+
+      updateNotifBadges();
+    }
+
+    // =========================================================
+    // LOGIKA NOTIFIKASI BELUM DIBACA & POP-UP OTOMATIS
+    // =========================================================
+    function getUnreadNotifs() {
+      return appState.notifikasi.filter(n =>
+        String(n.Status || 'Aktif').toLowerCase() === 'aktif' &&
+        !appState.readNotifIds.includes(String(n.ID))
+      );
+    }
+
+    function updateNotifBadges() {
+      const unreadCount = getUnreadNotifs().length;
+      const dot = document.getElementById('notif-dot');
+      const navBadge = document.getElementById('nav-notif-badge');
+
+      if (dot) {
+        dot.classList.toggle('hidden', unreadCount === 0);
+        dot.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+      }
+      if (navBadge) {
+        navBadge.classList.toggle('hidden', unreadCount === 0);
+        navBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+      }
+    }
+
+    function checkUnreadNotifPopup() {
+      const unread = getUnreadNotifs();
+      const modal = document.getElementById('notif-popup-modal');
+      if (unread.length === 0) {
+        modal.classList.add('hidden');
+        appState.activePopupNotifId = null;
+        return;
+      }
+
+      const latest = unread[0];
+      appState.activePopupNotifId = String(latest.ID);
+      setText('popup-notif-title', latest.Judul || 'Pengumuman');
+      setText('popup-notif-msg', latest.Pesan || '');
+      setText('popup-notif-date', latest.Tanggal || '');
+
+      const linkWrap = document.getElementById('popup-notif-link-wrap');
+      const linkEl = document.getElementById('popup-notif-link');
+      if (latest.Link_Terkait) {
+        linkEl.href = latest.Link_Terkait;
+        linkWrap.classList.remove('hidden');
+      } else {
+        linkWrap.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function markNotifAsRead(id) {
+      const strId = String(id);
+      if (!appState.readNotifIds.includes(strId)) {
+        appState.readNotifIds.push(strId);
+        try {
+          localStorage.setItem('aldc_read_notifs', JSON.stringify(appState.readNotifIds));
+        } catch (e) {}
+      }
+      updateNotifBadges();
+      renderNotifikasi();
+    }
+
+    function acknowledgePopupNotif() {
+      if (appState.activePopupNotifId) {
+        markNotifAsRead(appState.activePopupNotifId);
+      }
+      document.getElementById('notif-popup-modal').classList.add('hidden');
+      // Jika masih ada notifikasi lain yang belum dibaca, tampilkan berikutnya
+      checkUnreadNotifPopup();
+    }
+
+    // =========================================================
+    // RENDER HOME: DAFTAR LINK UTAMA
+    // =========================================================
+    function renderHomeLinks() {
+      const container = document.getElementById('home-links-list');
+      const btnToggle = document.getElementById('btn-toggle-all-links');
+      const q = appState.searchQuery.toLowerCase().trim();
+      const cat = appState.selectedCategory;
+
+      let items = appState.links
+        .filter(item => String(item.Status || 'Aktif').toLowerCase() === 'aktif')
+        .sort((a, b) => Number(a.Urutan || 99) - Number(b.Urutan || 99));
+
+      // Filter kategori
+      if (cat !== 'ALL') {
+        items = items.filter(i => String(i.Kategori || '').toLowerCase() === cat.toLowerCase());
+      }
+
+      // Filter pencarian
+      if (q) {
+        items = items.filter(i =>
+          String(i.Judul || '').toLowerCase().includes(q) ||
+          String(i.Subjudul || '').toLowerCase().includes(q) ||
+          String(i.Kategori || '').toLowerCase().includes(q)
+        );
+      } else if (!appState.showAllLinks && cat === 'ALL') {
+        const unggulan = items.filter(i => String(i.Unggulan || 'Ya').toLowerCase() === 'ya');
+        if (unggulan.length > 0) items = unggulan;
+      }
+
+      btnToggle.textContent = appState.showAllLinks ? 'Tampilkan Unggulan' : 'Lihat Semua';
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-100">
+            <div class="text-slate-400 text-sm">Tidak ada tautan yang cocok dengan pencarian Anda.</div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <a
+          href="${escapeHtml(item.Link_Tujuan || '#')}"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-link-url="${escapeHtml(item.Link_Tujuan || '')}"
+          data-link-title="${escapeHtml(item.Judul || '')}"
+          onclick="return handleOpenLink(event, this)"
+          class="aldc-card flex items-center justify-between gap-3.5 bg-white rounded-2xl p-4 shadow-sm border border-slate-100/90 group"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            ${getProgramIconHTML(item.Ikon)}
+            <div class="min-w-0">
+              <div class="font-heading font-bold text-[15px] sm:text-base text-slate-900 leading-snug group-hover:text-blue-700 transition">
+                ${escapeHtml(item.Judul)}
+              </div>
+              <div class="text-xs sm:text-[13px] text-slate-500 mt-0.5 truncate">
+                ${escapeHtml(item.Subjudul)}
+              </div>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full border-2 border-blue-500/80 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function toggleShowAllLinks() {
+      appState.showAllLinks = !appState.showAllLinks;
+      renderHomeLinks();
+    }
+
+    // =========================================================
+    // RENDER ARSIP DOKUMENTASI (FOLDER BERTINGKAT / NESTED)
+    // =========================================================
+    function renderArsip() {
+      const listEl = document.getElementById('arsip-list');
+      const bcEl = document.getElementById('arsip-breadcrumb');
+      const backBtn = document.getElementById('btn-arsip-back');
+      const q = appState.searchQuery.toLowerCase().trim();
+
+      const activeItems = appState.arsip.filter(i => String(i.Status || 'Aktif').toLowerCase() === 'aktif');
+
+      // Bangun jalur breadcrumb dari currentFolderId ke ROOT
+      const trail = [];
+      let pointer = appState.currentFolderId;
+      let guard = 0;
+      while (pointer && pointer !== 'ROOT' && guard < 15) {
+        const found = activeItems.find(i => i.ID === pointer);
+        if (!found) break;
+        trail.unshift(found);
+        pointer = found.Parent_ID;
+        guard++;
+      }
+
+      // Render Breadcrumb
+      let bcHTML = `<button onclick="openFolder('ROOT')" class="font-semibold ${appState.currentFolderId === 'ROOT' ? 'text-blue-600' : 'text-slate-500 hover:text-blue-600'}">Arsip Utama</button>`;
+      trail.forEach((f, idx) => {
+        const isLast = idx === trail.length - 1;
+        bcHTML += `
+          <span class="text-slate-300">/</span>
+          <button onclick="openFolder('${escapeHtml(f.ID)}')" class="font-semibold ${isLast ? 'text-blue-600' : 'text-slate-500 hover:text-blue-600'}">
+            ${escapeHtml(f.Nama)}
+          </button>`;
+      });
+      bcEl.innerHTML = bcHTML;
+
+      // Tombol Kembali
+      backBtn.classList.toggle('hidden', appState.currentFolderId === 'ROOT');
+
+      // Ambil item sesuai pencarian global atau folder aktif
+      let visibleItems = [];
+      if (q && appState.activeTab === 'arsip') {
+        visibleItems = activeItems.filter(i =>
+          String(i.Nama || '').toLowerCase().includes(q) ||
+          String(i.Deskripsi || '').toLowerCase().includes(q)
+        );
+      } else {
+        visibleItems = activeItems.filter(i => String(i.Parent_ID || 'ROOT') === appState.currentFolderId);
+      }
+
+      // Urutkan: Folder dulu baru Link, lalu berdasarkan Urutan
+      visibleItems.sort((a, b) => {
+        const aIsFolder = String(a.Tipe).toLowerCase() === 'folder' ? 0 : 1;
+        const bIsFolder = String(b.Tipe).toLowerCase() === 'folder' ? 0 : 1;
+        if (aIsFolder !== bIsFolder) return aIsFolder - bIsFolder;
+        return Number(a.Urutan || 99) - Number(b.Urutan || 99);
+      });
+
+      if (visibleItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-100">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-2.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              </svg>
+            </div>
+            <div class="text-sm font-semibold text-slate-700">Folder ini masih kosong</div>
+            <div class="text-xs text-slate-400 mt-1">Tambahkan subfolder atau link dokumen melalui Google Spreadsheet atau Panel Admin.</div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleItems.map(item => {
+        const isFolder = String(item.Tipe || '').toLowerCase() === 'folder';
+        if (isFolder) {
+          const childCount = activeItems.filter(c => c.Parent_ID === item.ID).length;
+          return `
+            <div
+              onclick="openFolder('${escapeHtml(item.ID)}')"
+              class="aldc-card cursor-pointer flex items-center justify-between gap-3.5 bg-white rounded-2xl p-4 shadow-sm border border-slate-100 group"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-heading font-bold text-[15px] text-slate-900 group-hover:text-blue-700 transition truncate">
+                    ${escapeHtml(item.Nama)}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5 truncate">
+                    ${escapeHtml(item.Deskripsi || 'Folder dokumentasi')} &bull; <span class="text-blue-600 font-medium">${childCount} item</span>
+                  </div>
+                </div>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>`;
+        } else {
+          return `
+            <a
+              href="${escapeHtml(item.Link_Tujuan || '#')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-link-url="${escapeHtml(item.Link_Tujuan || '')}"
+              data-link-title="${escapeHtml(item.Nama || '')}"
+              onclick="return handleOpenLink(event, this)"
+              class="aldc-card flex items-center justify-between gap-3.5 bg-white rounded-2xl p-4 shadow-sm border border-slate-100 group"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-heading font-bold text-[15px] text-slate-900 group-hover:text-blue-700 transition truncate">
+                    ${escapeHtml(item.Nama)}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5 truncate">
+                    ${escapeHtml(item.Deskripsi || 'Buka tautan dokumen')}
+                  </div>
+                </div>
+              </div>
+              <div class="w-8 h-8 rounded-full border border-blue-200 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </a>`;
+        }
+      }).join('');
+    }
+
+    function openFolder(folderId) {
+      appState.currentFolderId = folderId || 'ROOT';
+      renderArsip();
+    }
+
+    function navigateArsipUp() {
+      if (appState.currentFolderId === 'ROOT') return;
+      const current = appState.arsip.find(i => i.ID === appState.currentFolderId);
+      appState.currentFolderId = current ? (current.Parent_ID || 'ROOT') : 'ROOT';
+      renderArsip();
+    }
+
+    // =========================================================
+    // RENDER NOTIFIKASI
+    // =========================================================
+    function renderNotifikasi() {
+      const container = document.getElementById('notifikasi-list');
+      const items = appState.notifikasi.filter(n => String(n.Status || 'Aktif').toLowerCase() === 'aktif');
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 text-sm text-slate-400">
+            Belum ada notifikasi terbaru.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(n => {
+        const isUnread = !appState.readNotifIds.includes(String(n.ID));
+        return `
+        <div
+          onclick="markNotifAsRead('${escapeHtml(n.ID)}')"
+          class="cursor-pointer rounded-2xl p-4 shadow-sm border transition ${isUnread ? 'bg-blue-50/70 border-blue-200' : 'bg-white border-slate-100'}"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              ${isUnread ? '<span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>' : ''}
+              <h3 class="font-heading font-bold text-slate-900 text-sm">${escapeHtml(n.Judul)}</h3>
+            </div>
+            <span class="text-[11px] font-medium text-slate-400 shrink-0">${escapeHtml(n.Tanggal || '')}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(n.Pesan)}</p>
+          <div class="flex items-center justify-between mt-3">
+            ${n.Link_Terkait ? `
+              <a href="${escapeHtml(n.Link_Terkait)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); markNotifAsRead('${escapeHtml(n.ID)}')" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline">
+                Buka Tautan
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>` : '<span></span>'}
+            <span class="text-[10px] font-semibold ${isUnread ? 'text-blue-600' : 'text-slate-400'}">
+              ${isUnread ? 'Ketuk untuk tandai dibaca' : 'Sudah dibaca'}
+            </span>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    // =========================================================
+    // NAVIGASI TAB & PENCARIAN / FILTER
+    // =========================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+
+      // Tampilkan / sembunyikan section konten
+      ['home', 'arsip', 'notifikasi', 'profil'].forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        if (section) section.classList.toggle('hidden', t !== tabName);
+
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) {
+          const isActive = t === tabName;
+          navBtn.classList.toggle('text-blue-600', isActive);
+          navBtn.classList.toggle('text-slate-400', !isActive);
+          navBtn.classList.toggle('hover:text-slate-600', !isActive);
+
+          const label = navBtn.querySelector('span:not(.nav-dot):not(#nav-notif-badge)');
+          if (label) {
+            label.classList.toggle('font-semibold', isActive);
+            label.classList.toggle('font-medium', !isActive);
+          }
+
+          const dot = navBtn.querySelector('.nav-dot');
+          if (dot) dot.classList.toggle('hidden', !isActive);
+        }
+      });
+
+      // Tampilkan sapaan & search bar hanya pada tab yang relevan
+      const greetingBox = document.getElementById('header-greeting-box');
+      const searchBox = document.getElementById('header-search-box');
+      if (greetingBox) greetingBox.classList.toggle('hidden', tabName !== 'home');
+      if (searchBox) searchBox.classList.toggle('hidden', tabName !== 'home' && tabName !== 'arsip');
+
+      // Perbarui render sesuai tab aktif
+      if (tabName === 'home') renderHomeLinks();
+      if (tabName === 'arsip') renderArsip();
+      if (tabName === 'notifikasi') renderNotifikasi();
+
+      // Gulir ke atas
+      const root = document.getElementById('aldc-app-root');
+      if (root) root.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val || '';
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !appState.searchQuery.trim());
+
+      if (appState.activeTab === 'home') {
+        renderHomeLinks();
+      } else if (appState.activeTab === 'arsip') {
+        renderArsip();
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('global-search-input');
+      if (input) input.value = '';
+      handleSearch('');
+    }
+
+    function toggleFilterModal() {
+      const modal = document.getElementById('filter-modal');
+      if (!modal) return;
+      if (modal.classList.contains('hidden')) {
+        renderFilterOptions();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function closeFilterModal() {
+      const modal = document.getElementById('filter-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderFilterOptions() {
+      const wrap = document.getElementById('filter-options-list');
+      if (!wrap) return;
+
+      const cats = Array.from(new Set(
+        appState.links
+          .filter(i => String(i.Status || 'Aktif').toLowerCase() === 'aktif' && i.Kategori)
+          .map(i => String(i.Kategori).trim())
+      ));
+
+      const allOptions = ['ALL', ...cats];
+      wrap.innerHTML = allOptions.map(c => {
+        const isSelected = appState.selectedCategory === c;
+        const label = c === 'ALL' ? 'Semua Kategori' : c;
+        return `
+          <button
+            onclick="setCategoryFilter('${escapeHtml(c)}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50 hover:text-blue-600'}"
+          >
+            ${escapeHtml(label)}
+          </button>`;
+      }).join('');
+    }
+
+    function setCategoryFilter(category) {
+      appState.selectedCategory = category || 'ALL';
+      const isFiltered = appState.selectedCategory !== 'ALL';
+
+      const dot = document.getElementById('filter-active-dot');
+      const chip = document.getElementById('active-filter-chip');
+      const label = document.getElementById('active-filter-label');
+
+      if (dot) dot.classList.toggle('hidden', !isFiltered);
+      if (chip) chip.classList.toggle('hidden', !isFiltered);
+      if (label) label.textContent = isFiltered ? appState.selectedCategory : 'Semua';
+
+      if (appState.activeTab !== 'home') {
+        switchTab('home');
+      } else {
+        renderHomeLinks();
+      }
+      closeFilterModal();
+    }
+
+    // =========================================================
+    // AUTENTIKASI TERSEMBUNYI (SECRET TRIGGER, LOGIN & LOGOUT)
+    // =========================================================
+    function handleSecretAdminTap() {
+      if (appState.user) return;
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2000);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        revealAdminLoginBox();
+      }
+    }
+
+    function revealAdminLoginBox() {
+      const box = document.getElementById('auth-card-guest');
+      if (box) {
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Mode Login Admin dibuka');
+      }
+    }
+
+    function hideAdminLoginBox() {
+      const box = document.getElementById('auth-card-guest');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      const btn = document.getElementById('btn-login-submit');
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+
+      try {
+        if (IS_PREVIEW) {
+          await new Promise(r => setTimeout(r, 300));
+          if (username === 'admin' && password === 'edudigital') {
+            appState.user = { username: 'admin', nama: 'Administrator ALDC', role: 'Admin' };
+          } else if (username === 'peserta' && password === 'edudigital') {
+            appState.user = { username: 'peserta', nama: 'Peserta ALDC', role: 'Peserta' };
+          } else {
+            throw new Error('Username atau password salah (Preview: admin/edudigital)');
+          }
+        } else {
+          const res = await callGasPost({ action: 'login', username, password });
+          if (res.status !== 'success') throw new Error(res.message || 'Login gagal');
+          appState.user = res.user;
+        }
+
+        sessionStorage.setItem('aldc_user', JSON.stringify(appState.user));
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-password').value = '';
+        updateAuthUI();
+        renderAdminLists();
+        showToast('Berhasil masuk sebagai ' + appState.user.nama);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    }
+
+    function handleLogout() {
+      appState.user = null;
+      sessionStorage.removeItem('aldc_user');
+      cancelEditLink();
+      cancelEditArsip();
+      cancelEditNotif();
+      updateAuthUI();
+      showToast('Anda telah logout dari Admin');
+    }
+
+    function updateAuthUI() {
+      const guestCard = document.getElementById('auth-card-guest');
+      const loggedCard = document.getElementById('auth-card-logged');
+      const adminPanel = document.getElementById('admin-dashboard-panel');
+      const adminFooter = document.getElementById('admin-access-footer');
+
+      if (appState.user) {
+        guestCard.classList.add('hidden');
+        loggedCard.classList.remove('hidden');
+        if (adminFooter) adminFooter.classList.add('hidden');
+        setText('logged-user-name', appState.user.nama || appState.user.username);
+        setText('logged-role-badge', appState.user.role || 'User');
+        const isAdmin = String(appState.user.role || '').toLowerCase() === 'admin';
+        adminPanel.classList.toggle('hidden', !isAdmin);
+      } else {
+        guestCard.classList.add('hidden');
+        loggedCard.classList.add('hidden');
+        adminPanel.classList.add('hidden');
+        if (adminFooter) adminFooter.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================
+    // PANEL ADMIN: KELOLA (TAMBAH, EDIT, HAPUS) LINK, ARSIP, NOTIF
+    // =========================================================
+    // PANEL ADMIN: KELOLA LINK, FOLDER ARSIP, & NOTIFIKASI
+    // =========================================================
+    function switchAdminSubtab(sub) {
+      ['links', 'arsip', 'notif'].forEach(s => {
+        document.getElementById(`admin-pane-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`admtab-${s}`);
+        if (s === sub) {
+          btn.className = 'py-2 text-xs font-semibold rounded-lg bg-white text-blue-600 shadow-sm transition';
+        } else {
+          btn.className = 'py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+    }
+
+    function toggleArsipUrlInput() {
+      const tipe = document.getElementById('f-arsip-tipe').value;
+      const urlInput = document.getElementById('f-arsip-url');
+      const isLink = tipe === 'Link';
+      urlInput.classList.toggle('hidden', !isLink);
+      urlInput.required = isLink;
+    }
+
+    function renderAdminLists() {
+      // Populate dropdown parent folder
+      const parentSelect = document.getElementById('f-arsip-parent');
+      if (parentSelect) {
+        const folders = appState.arsip.filter(i => String(i.Tipe).toLowerCase() === 'folder' && i.Status === 'Aktif');
+        parentSelect.innerHTML = `<option value="ROOT">Lokasi: Folder Utama (ROOT)</option>` +
+          folders.map(f => `<option value="${escapeHtml(f.ID)}">Di dalam: ${escapeHtml(f.Nama)}</option>`).join('');
+      }
+
+      // List Link Utama
+      const linksWrap = document.getElementById('admin-list-links');
+      if (linksWrap) {
+        linksWrap.innerHTML = appState.links.map(l => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-800 truncate">${escapeHtml(l.Judul)}</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(l.Link_Tujuan)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditLink('${escapeHtml(l.ID)}')" class="text-blue-600 hover:text-blue-800 font-semibold px-2 py-1">Edit</button>
+              <button onclick="askDelete('Links', '${escapeHtml(l.ID)}', '${escapeHtml(l.Judul)}')" class="text-rose-500 hover:text-rose-700 font-semibold px-2 py-1">Hapus</button>
+            </div>
+          </div>`).join('');
+      }
+
+      // List Arsip
+      const arsipWrap = document.getElementById('admin-list-arsip');
+      if (arsipWrap) {
+        arsipWrap.innerHTML = appState.arsip.map(a => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-800 truncate">[${escapeHtml(a.Tipe)}] ${escapeHtml(a.Nama)}</div>
+              <div class="text-[11px] text-slate-400 truncate">Parent: ${escapeHtml(a.Parent_ID)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditArsip('${escapeHtml(a.ID)}')" class="text-blue-600 hover:text-blue-800 font-semibold px-2 py-1">Edit</button>
+              <button onclick="askDelete('Arsip', '${escapeHtml(a.ID)}', '${escapeHtml(a.Nama)}')" class="text-rose-500 hover:text-rose-700 font-semibold px-2 py-1">Hapus</button>
+            </div>
+          </div>`).join('');
+      }
+
+      // List Notifikasi
+      const notifWrap = document.getElementById('admin-list-notif');
+      if (notifWrap) {
+        notifWrap.innerHTML = appState.notifikasi.map(n => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-800 truncate">${escapeHtml(n.Judul)}</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(n.Tanggal)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditNotif('${escapeHtml(n.ID)}')" class="text-blue-600 hover:text-blue-800 font-semibold px-2 py-1">Edit</button>
+              <button onclick="askDelete('Notifikasi', '${escapeHtml(n.ID)}', '${escapeHtml(n.Judul)}')" class="text-rose-500 hover:text-rose-700 font-semibold px-2 py-1">Hapus</button>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    // --- EDIT & SIMPAN LINK UTAMA ---
+    function startEditLink(id) {
+      const item = appState.links.find(l => l.ID === id);
+      if (!item) return;
+      document.getElementById('f-link-id').value = item.ID;
+      document.getElementById('f-link-judul').value = item.Judul || '';
+      document.getElementById('f-link-sub').value = item.Subjudul || '';
+      document.getElementById('f-link-kat').value = item.Kategori || '';
+      document.getElementById('f-link-ikon').value = item.Ikon || 'link';
+      document.getElementById('f-link-url').value = item.Link_Tujuan || '';
+      setText('form-link-title', 'Edit Link Utama');
+      setText('btn-submit-link', 'Simpan Perubahan');
+      document.getElementById('btn-cancel-edit-link').classList.remove('hidden');
+    }
+
+    function cancelEditLink() {
+      const idEl = document.getElementById('f-link-id');
+      if (!idEl) return;
+      idEl.value = '';
+      document.getElementById('f-link-judul').value = '';
+      document.getElementById('f-link-sub').value = '';
+      document.getElementById('f-link-kat').value = '';
+      document.getElementById('f-link-ikon').value = 'quran';
+      document.getElementById('f-link-url').value = '';
+      setText('form-link-title', '+ Tambah Link Utama');
+      setText('btn-submit-link', 'Simpan Link');
+      document.getElementById('btn-cancel-edit-link').classList.add('hidden');
+    }
+
+    async function submitLinkForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('f-link-id').value.trim();
+      const isEdit = Boolean(editId);
+      const existing = isEdit ? appState.links.find(l => l.ID === editId) : null;
+
+      const item = {
+        ID: isEdit ? editId : 'LNK-' + Date.now().toString().slice(-4),
+        Judul: document.getElementById('f-link-judul').value.trim(),
+        Subjudul: document.getElementById('f-link-sub').value.trim(),
+        Kategori: document.getElementById('f-link-kat').value.trim(),
+        Link_Tujuan: document.getElementById('f-link-url').value.trim(),
+        Ikon: document.getElementById('f-link-ikon').value,
+        Unggulan: existing ? existing.Unggulan : 'Ya',
+        Urutan: existing ? existing.Urutan : appState.links.length + 1,
+        Status: existing ? existing.Status : 'Aktif'
+      };
+
+      try {
+        if (!IS_PREVIEW) {
+          const res = await callGasPost({ action: isEdit ? 'updateLink' : 'addLink', data: item });
+          if (res.status !== 'success') throw new Error(res.message);
+        }
+        if (isEdit) {
+          appState.links = appState.links.map(l => l.ID === editId ? item : l);
+        } else {
+          appState.links.push(item);
+        }
+        cancelEditLink();
+        renderHomeLinks();
+        renderAdminLists();
+        showToast(isEdit ? 'Link berhasil diperbarui' : 'Link berhasil ditambahkan');
+      } catch (err) {
+        showToast('Gagal menyimpan: ' + err.message);
+      }
+    }
+
+    // --- EDIT & SIMPAN ARSIP ---
+    function startEditArsip(id) {
+      const item = appState.arsip.find(a => a.ID === id);
+      if (!item) return;
+      document.getElementById('f-arsip-id').value = item.ID;
+      document.getElementById('f-arsip-tipe').value = item.Tipe || 'Folder';
+      toggleArsipUrlInput();
+      document.getElementById('f-arsip-parent').value = item.Parent_ID || 'ROOT';
+      document.getElementById('f-arsip-nama').value = item.Nama || '';
+      document.getElementById('f-arsip-desc').value = item.Deskripsi || '';
+      document.getElementById('f-arsip-url').value = item.Link_Tujuan || '';
+      setText('form-arsip-title', 'Edit Item Arsip');
+      setText('btn-submit-arsip', 'Simpan Perubahan');
+      document.getElementById('btn-cancel-edit-arsip').classList.remove('hidden');
+    }
+
+    function cancelEditArsip() {
+      const idEl = document.getElementById('f-arsip-id');
+      if (!idEl) return;
+      idEl.value = '';
+      document.getElementById('f-arsip-tipe').value = 'Folder';
+      toggleArsipUrlInput();
+      document.getElementById('f-arsip-parent').value = 'ROOT';
+      document.getElementById('f-arsip-nama').value = '';
+      document.getElementById('f-arsip-desc').value = '';
+      document.getElementById('f-arsip-url').value = '';
+      setText('form-arsip-title', '+ Tambah Folder / File Arsip');
+      setText('btn-submit-arsip', 'Simpan ke Arsip');
+      document.getElementById('btn-cancel-edit-arsip').classList.add('hidden');
+    }
+
+    async function submitArsipForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('f-arsip-id').value.trim();
+      const isEdit = Boolean(editId);
+      const existing = isEdit ? appState.arsip.find(a => a.ID === editId) : null;
+      const tipe = document.getElementById('f-arsip-tipe').value;
+
+      const item = {
+        ID: isEdit ? editId : (tipe === 'Folder' ? 'FLD-' : 'DOC-') + Date.now().toString().slice(-4),
+        Parent_ID: document.getElementById('f-arsip-parent').value,
+        Nama: document.getElementById('f-arsip-nama').value.trim(),
+        Deskripsi: document.getElementById('f-arsip-desc').value.trim(),
+        Tipe: tipe,
+        Link_Tujuan: tipe === 'Link' ? document.getElementById('f-arsip-url').value.trim() : '',
+        Urutan: existing ? existing.Urutan : appState.arsip.length + 1,
+        Status: existing ? existing.Status : 'Aktif'
+      };
+
+      try {
+        if (!IS_PREVIEW) {
+          const res = await callGasPost({ action: isEdit ? 'updateArsip' : 'addArsip', data: item });
+          if (res.status !== 'success') throw new Error(res.message);
+        }
+        if (isEdit) {
+          appState.arsip = appState.arsip.map(a => a.ID === editId ? item : a);
+        } else {
+          appState.arsip.push(item);
+        }
+        cancelEditArsip();
+        renderArsip();
+        applyPengaturanUI();
+        renderAdminLists();
+        showToast(isEdit ? 'Item arsip berhasil diperbarui' : `${tipe} arsip berhasil ditambahkan`);
+      } catch (err) {
+        showToast('Gagal menyimpan: ' + err.message);
+      }
+    }
+
+    // --- EDIT & SIMPAN NOTIFIKASI ---
+    function startEditNotif(id) {
+      const item = appState.notifikasi.find(n => n.ID === id);
+      if (!item) return;
+      document.getElementById('f-notif-id').value = item.ID;
+      document.getElementById('f-notif-judul').value = item.Judul || '';
+      document.getElementById('f-notif-pesan').value = item.Pesan || '';
+      document.getElementById('f-notif-url').value = item.Link_Terkait || '';
+      setText('form-notif-title', 'Edit Notifikasi');
+      setText('btn-submit-notif', 'Simpan Perubahan');
+      document.getElementById('btn-cancel-edit-notif').classList.remove('hidden');
+    }
+
+    function cancelEditNotif() {
+      const idEl = document.getElementById('f-notif-id');
+      if (!idEl) return;
+      idEl.value = '';
+      document.getElementById('f-notif-judul').value = '';
+      document.getElementById('f-notif-pesan').value = '';
+      document.getElementById('f-notif-url').value = '';
+      setText('form-notif-title', '+ Kirim Notifikasi Baru');
+      setText('btn-submit-notif', 'Publikasikan');
+      document.getElementById('btn-cancel-edit-notif').classList.add('hidden');
+    }
+
+    async function submitNotifForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('f-notif-id').value.trim();
+      const isEdit = Boolean(editId);
+      const existing = isEdit ? appState.notifikasi.find(n => n.ID === editId) : null;
+      const today = new Date().toISOString().slice(0, 10);
+
+      const item = {
+        ID: isEdit ? editId : 'NTF-' + Date.now().toString().slice(-4),
+        Judul: document.getElementById('f-notif-judul').value.trim(),
+        Pesan: document.getElementById('f-notif-pesan').value.trim(),
+        Tanggal: existing ? existing.Tanggal : today,
+        Link_Terkait: document.getElementById('f-notif-url').value.trim(),
+        Status: existing ? existing.Status : 'Aktif'
+      };
+
+      try {
+        if (!IS_PREVIEW) {
+          const res = await callGasPost({ action: isEdit ? 'updateNotifikasi' : 'addNotifikasi', data: item });
+          if (res.status !== 'success') throw new Error(res.message);
+        }
+        if (isEdit) {
+          appState.notifikasi = appState.notifikasi.map(n => n.ID === editId ? item : n);
+        } else {
+          appState.notifikasi.unshift(item);
+        }
+        cancelEditNotif();
+        renderNotifikasi();
+        applyPengaturanUI();
+        renderAdminLists();
+        showToast(isEdit ? 'Notifikasi berhasil diperbarui' : 'Notifikasi dipublikasikan');
+      } catch (err) {
+        showToast('Gagal menyimpan: ' + err.message);
+      }
+    }
+
+    function askDelete(sheetName, id, label) {
+      document.getElementById('confirm-modal-msg').textContent = `Hapus "${label}" dari ${sheetName}?`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      pendingDeleteCallback = async () => {
+        try {
+          if (!IS_PREVIEW) {
+            const res = await callGasPost({ action: 'deleteItem', sheetName, id });
+            if (res.status !== 'success') throw new Error(res.message);
+          }
+          if (sheetName === 'Links') appState.links = appState.links.filter(i => i.ID !== id);
+          if (sheetName === 'Arsip') appState.arsip = appState.arsip.filter(i => i.ID !== id);
+          if (sheetName === 'Notifikasi') appState.notifikasi = appState.notifikasi.filter(i => i.ID !== id);
+
+          renderHomeLinks();
+          renderArsip();
+          renderNotifikasi();
+          applyPengaturanUI();
+          renderAdminLists();
+          showToast('Item berhasil dihapus');
+        } catch (err) {
+          showToast('Gagal menghapus: ' + err.message);
+        } finally {
+          closeConfirmModal();
+        }
+      };
+      document.getElementById('btn-confirm-yes').onclick = pendingDeleteCallback;
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingDeleteCallback = null;
+    }
+
+    // =========================================================
+    // PENANGANAN KLIK TAUTAN (POP-UP RAMAH JIKA LINK KOSONG)
+    // =========================================================
+    function handleOpenLink(event, el) {
+      const url = String(el.getAttribute('data-link-url') || '').trim();
+      const title = String(el.getAttribute('data-link-title') || 'layanan ini').trim();
+
+      if (!url || url === '#' || url === '-') {
+        event.preventDefault();
+        showEmptyLinkModal(title);
+        return false;
+      }
+      return true;
+    }
+
+    function showEmptyLinkModal(title) {
+      const modal = document.getElementById('empty-link-modal');
+      const msgEl = document.getElementById('empty-link-modal-msg');
+      const waBtn = document.getElementById('empty-link-wa-btn');
+
+      if (msgEl) {
+        msgEl.innerHTML = `Mohon maaf, tautan untuk <strong class="text-slate-800">${escapeHtml(title)}</strong> saat ini belum tersedia atau sedang dalam tahap pembaruan oleh tim ALDC. Silakan coba kembali beberapa saat lagi ya.`;
+      }
+
+      if (waBtn) {
+        const waUrl = String(appState.pengaturan.whatsapp_url || '').trim();
+        if (waUrl && waUrl !== '#') {
+          waBtn.href = waUrl;
+          waBtn.classList.remove('hidden');
+        } else {
+          waBtn.classList.add('hidden');
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeEmptyLinkModal() {
+      const modal = document.getElementById('empty-link-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================
+    // HELPER UTILITAS
+    // =========================================================
+    function showLoading(isLoading) {
+      const loadingEl = document.getElementById('loading-view');
+      if (loadingEl) loadingEl.classList.toggle('hidden', !isLoading);
+      if (isLoading) {
+        ['home', 'arsip', 'notifikasi', 'profil'].forEach(t => {
+          const tabEl = document.getElementById(`tab-${t}`);
+          if (tabEl) tabEl.classList.add('hidden');
+        });
+      } else {
+        const activeEl = document.getElementById(`tab-${appState.activeTab}`);
+        if (activeEl) activeEl.classList.remove('hidden');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
