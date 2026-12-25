@@ -12,8 +12,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ALDC APP" />
-  <link rel="icon" type="image/png" href="/logo.png?v=3" />
-  <link rel="apple-touch-icon" href="/logo.png?v=3" />
+  <!-- Diperbaiki: mengarah ke file ikon yang tersedia di repositori -->
+  <link rel="icon" type="image/png" href="/logo-192.png?v=3" />
+  <link rel="apple-touch-icon" href="/logo-192.png?v=3" />
   <link rel="manifest" href="/manifest.json?v=3" />
 
   <!-- Tailwind CSS -->
@@ -838,7 +839,7 @@
     // KONFIGURASI APLIKASI
     // UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE VERCEL
     // =========================================================
-    const IS_PREVIEW = false; // Set default true untuk Canvas
+    const IS_PREVIEW = false;
     const GAS_URL = "https://script.google.com/macros/s/AKfycbyw6ZQUTbzRWf8qruAIcH5hRIjTdVTnGKrusUBEiVwR-0GccrcoEwYZ3eJ_HU_DpSya/exec";
 
     // =========================================================
@@ -1077,6 +1078,17 @@
         .replace(/'/g, '&#39;');
     }
 
+    // Diperbaiki: pengaman khusus parameter string di dalam atribut onclick="..."
+    // agar teks bertanda kutip tunggal (seperti "Al-Qur'an") tidak memicu SyntaxError
+    function escapeJsStr(str) {
+      return escapeHtml(
+        String(str == null ? '' : str)
+          .replace(/\\/g, '\\\\')
+          .replace(/'/g, "\\'")
+          .replace(/\r?\n/g, ' ')
+      );
+    }
+
     function isValidUrl(url) {
       const u = String(url || '').trim();
       if (!u || u === '-' || u === '#') return false;
@@ -1107,50 +1119,79 @@
     }
 
     // =========================================================
-    // POP-UP RAMAH SAAT LINK BELUM TERSEDIA DI SPREADSHEET
+    // POP-UP RAMAH SAAT LINK BELUM TERSEDIA & IN-APP VIEWER
     // =========================================================
     // Domain yang boleh dibuka di dalam aplikasi
-const IN_APP_HOSTS = ['bimbelaldc.blogspot.com'];
+    const IN_APP_HOSTS = ['bimbelaldc.blogspot.com'];
 
-function handleOpenLink(url, title) {
-  if (!isValidUrl(url)) return openEmptyLinkModal(title);
-  const target = new URL(url.trim());
-  if (IN_APP_HOSTS.includes(target.hostname)) {
-    target.protocol = 'https:';
-    openViewer(target.href);
-  } else {
-    window.open(target.href, '_blank', 'noopener,noreferrer');
-  }
-}
+    function handleOpenLink(url, title) {
+      if (!isValidUrl(url)) return openEmptyLinkModal(title);
+      try {
+        const target = new URL(url.trim());
+        if (IN_APP_HOSTS.includes(target.hostname)) {
+          target.protocol = 'https:';
+          openViewer(target.href);
+        } else {
+          window.open(target.href, '_blank', 'noopener,noreferrer');
+        }
+      } catch (e) {
+        openEmptyLinkModal(title);
+      }
+    }
 
-function openViewer(url) {
-  removeViewer();
-  const box = document.createElement('div');
-  box.id = 'in-app-viewer';
-  box.style.cssText = 'position:fixed;inset:0;z-index:1000010;background:#fff;display:flex;flex-direction:column';
+    function openViewer(url) {
+      removeViewer();
+      const box = document.createElement('div');
+      box.id = 'in-app-viewer';
+      box.style.cssText = 'position:fixed;inset:0;z-index:1000010;background:#fff;display:flex;flex-direction:column';
 
-  const back = document.createElement('button');
-  back.textContent = '← Kembali';
-  back.style.cssText = 'background:#1D4ED8;color:#fff;text-align:left;font-weight:600;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))';
-  back.onclick = () => { removeViewer(); history.back(); };
+      const back = document.createElement('button');
+      back.textContent = '← Kembali';
+      back.style.cssText = 'background:#1D4ED8;color:#fff;text-align:left;font-weight:600;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))';
+      back.onclick = () => { removeViewer(); history.back(); };
 
-  const frame = document.createElement('iframe');
-  frame.src = url;
-  frame.style.cssText = 'flex:1;width:100%;border:0';
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      frame.style.cssText = 'flex:1;width:100%;border:0';
 
-  box.append(back, frame);
-  document.getElementById('aldc-app-root').appendChild(box);
-  history.pushState({ viewer: true }, '');
-}
+      box.append(back, frame);
+      document.getElementById('aldc-app-root').appendChild(box);
+      history.pushState({ viewer: true }, '');
+    }
 
-function removeViewer() {
-  const box = document.getElementById('in-app-viewer');
-  if (box) box.remove();
-}
+    function removeViewer() {
+      const box = document.getElementById('in-app-viewer');
+      if (box) box.remove();
+    }
 
-// Tombol "kembali" HP ikut menutup halaman
-window.addEventListener('popstate', removeViewer);
-    
+    // Tombol "kembali" HP ikut menutup halaman in-app viewer
+    window.addEventListener('popstate', removeViewer);
+
+    // Diperbaiki: fungsi yang sebelumnya hilang untuk membuka modal saat tautan kosong
+    function openEmptyLinkModal(title) {
+      const modal = document.getElementById('empty-link-modal');
+      const msg = document.getElementById('empty-link-modal-msg');
+      const waBtn = document.getElementById('empty-link-wa-btn');
+      if (!modal) return;
+
+      if (msg) {
+        msg.textContent = title
+          ? `Mohon maaf, tautan untuk "${title}" saat ini belum tersedia atau sedang dalam tahap pembaruan oleh tim ALDC. Silakan coba kembali beberapa saat lagi ya.`
+          : 'Mohon maaf, tautan untuk layanan ini saat ini belum tersedia atau sedang dalam tahap pembaruan oleh tim ALDC. Silakan coba kembali beberapa saat lagi ya.';
+      }
+
+      const waUrl = appState.pengaturan && appState.pengaturan.whatsapp_url;
+      if (waBtn) {
+        if (isValidUrl(waUrl)) {
+          waBtn.href = waUrl;
+          waBtn.classList.remove('hidden');
+        } else {
+          waBtn.classList.add('hidden');
+        }
+      }
+      modal.classList.remove('hidden');
+    }
+
     function closeEmptyLinkModal() {
       const modal = document.getElementById('empty-link-modal');
       if (modal) modal.classList.add('hidden');
@@ -1351,7 +1392,7 @@ window.addEventListener('popstate', removeViewer);
         const label = c === 'ALL' ? 'Semua Kategori' : c;
         return `
           <button
-            onclick="setCategoryFilter('${escapeHtml(c)}')"
+            onclick="setCategoryFilter('${escapeJsStr(c)}')"
             class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${active ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
           >
             ${escapeHtml(label)}
@@ -1431,7 +1472,7 @@ window.addEventListener('popstate', removeViewer);
 
       container.innerHTML = items.map(item => `
         <div
-          onclick="handleOpenLink('${escapeHtml(item.Link_Tujuan || '')}', '${escapeHtml(item.Judul || '')}')"
+          onclick="handleOpenLink('${escapeJsStr(item.Link_Tujuan || '')}', '${escapeJsStr(item.Judul || '')}')"
           class="aldc-card cursor-pointer bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3.5"
         >
           <div class="flex items-center gap-3.5 min-w-0">
@@ -1496,7 +1537,7 @@ window.addEventListener('popstate', removeViewer);
         let bcHtml = `<button onclick="openFolder('ROOT')" class="font-semibold ${crumbs.length === 0 ? 'text-blue-600' : 'text-slate-500 hover:text-blue-600'}">Arsip Utama</button>`;
         crumbs.forEach((c, idx) => {
           const isLast = idx === crumbs.length - 1;
-          bcHtml += ` <span class="text-slate-300">/</span> <button onclick="openFolder('${escapeHtml(c.ID)}')" class="font-semibold ${isLast ? 'text-blue-600' : 'text-slate-500 hover:text-blue-600'}">${escapeHtml(c.Nama)}</button>`;
+          bcHtml += ` <span class="text-slate-300">/</span> <button onclick="openFolder('${escapeJsStr(c.ID)}')" class="font-semibold ${isLast ? 'text-blue-600' : 'text-slate-500 hover:text-blue-600'}">${escapeHtml(c.Nama)}</button>`;
         });
         bcEl.innerHTML = bcHtml;
       }
@@ -1537,7 +1578,7 @@ window.addEventListener('popstate', removeViewer);
         if (isFolder) {
           return `
             <div
-              onclick="openFolder('${escapeHtml(item.ID)}')"
+              onclick="openFolder('${escapeJsStr(item.ID)}')"
               class="aldc-card cursor-pointer bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3.5"
             >
               <div class="flex items-center gap-3.5 min-w-0">
@@ -1562,7 +1603,7 @@ window.addEventListener('popstate', removeViewer);
 
         return `
           <div
-            onclick="handleOpenLink('${escapeHtml(item.Link_Tujuan || '')}', '${escapeHtml(item.Nama || '')}')"
+            onclick="handleOpenLink('${escapeJsStr(item.Link_Tujuan || '')}', '${escapeJsStr(item.Nama || '')}')"
             class="aldc-card cursor-pointer bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3.5"
           >
             <div class="flex items-center gap-3.5 min-w-0">
@@ -1685,7 +1726,7 @@ window.addEventListener('popstate', removeViewer);
         const hasLink = isValidUrl(n.Link_Terkait);
         return `
           <div
-            onclick="markNotifAsRead('${escapeHtml(n.ID)}')"
+            onclick="markNotifAsRead('${escapeJsStr(n.ID)}')"
             class="cursor-pointer rounded-2xl p-4 shadow-sm border transition ${isUnread ? 'bg-blue-50/70 border-blue-200' : 'bg-white border-slate-100'}"
           >
             <div class="flex items-start justify-between gap-2 mb-1.5">
@@ -1701,7 +1742,7 @@ window.addEventListener('popstate', removeViewer);
                 href="${escapeHtml(n.Link_Terkait)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                onclick="event.stopPropagation(); markNotifAsRead('${escapeHtml(n.ID)}')"
+                onclick="event.stopPropagation(); markNotifAsRead('${escapeJsStr(n.ID)}')"
                 class="inline-flex items-center gap-1 mt-2.5 text-xs font-semibold text-blue-600 hover:underline"
               >
                 Buka Tautan Terkait &rarr;
@@ -1837,8 +1878,8 @@ window.addEventListener('popstate', removeViewer);
               <div class="text-[11px] text-slate-500 truncate">${escapeHtml(l.Link_Tujuan || 'Belum ada link')}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="startEditLink('${escapeHtml(l.ID)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100">Edit</button>
-              <button onclick="confirmDeleteItem('Links', '${escapeHtml(l.ID)}', '${escapeHtml(l.Judul)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">Hapus</button>
+              <button onclick="startEditLink('${escapeJsStr(l.ID)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100">Edit</button>
+              <button onclick="confirmDeleteItem('Links', '${escapeJsStr(l.ID)}', '${escapeJsStr(l.Judul)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">Hapus</button>
             </div>
           </div>`).join('') || '<div class="text-xs text-slate-400 text-center py-2">Belum ada link.</div>';
       }
@@ -1862,8 +1903,8 @@ window.addEventListener('popstate', removeViewer);
               <div class="text-[11px] text-slate-500 truncate">Parent: ${escapeHtml(a.Parent_ID || 'ROOT')}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="startEditArsip('${escapeHtml(a.ID)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100">Edit</button>
-              <button onclick="confirmDeleteItem('Arsip', '${escapeHtml(a.ID)}', '${escapeHtml(a.Nama)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">Hapus</button>
+              <button onclick="startEditArsip('${escapeJsStr(a.ID)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100">Edit</button>
+              <button onclick="confirmDeleteItem('Arsip', '${escapeJsStr(a.ID)}', '${escapeJsStr(a.Nama)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">Hapus</button>
             </div>
           </div>`).join('') || '<div class="text-xs text-slate-400 text-center py-2">Belum ada arsip.</div>';
       }
@@ -1878,8 +1919,8 @@ window.addEventListener('popstate', removeViewer);
               <div class="text-[11px] text-slate-500 truncate">${escapeHtml(n.Tanggal || '')}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="startEditNotif('${escapeHtml(n.ID)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100">Edit</button>
-              <button onclick="confirmDeleteItem('Notifikasi', '${escapeHtml(n.ID)}', '${escapeHtml(n.Judul)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">Hapus</button>
+              <button onclick="startEditNotif('${escapeJsStr(n.ID)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100">Edit</button>
+              <button onclick="confirmDeleteItem('Notifikasi', '${escapeJsStr(n.ID)}', '${escapeJsStr(n.Judul)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">Hapus</button>
             </div>
           </div>`).join('') || '<div class="text-xs text-slate-400 text-center py-2">Belum ada notifikasi.</div>';
       }
