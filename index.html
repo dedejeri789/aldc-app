@@ -1109,37 +1109,48 @@
     // =========================================================
     // POP-UP RAMAH SAAT LINK BELUM TERSEDIA DI SPREADSHEET
     // =========================================================
-    function handleOpenLink(url, title) {
-      if (isValidUrl(url)) {
-        window.open(url.trim(), '_blank', 'noopener,noreferrer');
-      } else {
-        openEmptyLinkModal(title);
-      }
-    }
+    // Domain yang boleh dibuka di dalam aplikasi
+const IN_APP_HOSTS = ['bimbelaldc.blogspot.com'];
 
-    function openEmptyLinkModal(itemTitle) {
-      const modal = document.getElementById('empty-link-modal');
-      const msg = document.getElementById('empty-link-modal-msg');
-      const waBtn = document.getElementById('empty-link-wa-btn');
-      if (!modal) return;
+function handleOpenLink(url, title) {
+  if (!isValidUrl(url)) return openEmptyLinkModal(title);
+  const target = new URL(url.trim());
+  if (IN_APP_HOSTS.includes(target.hostname)) {
+    target.protocol = 'https:';
+    openViewer(target.href);
+  } else {
+    window.open(target.href, '_blank', 'noopener,noreferrer');
+  }
+}
 
-      const label = itemTitle ? `<strong>${escapeHtml(itemTitle)}</strong>` : 'layanan ini';
-      if (msg) {
-        msg.innerHTML = `Mohon maaf, tautan untuk ${label} saat ini belum tersedia atau sedang dalam tahap pembaruan oleh tim ALDC. Silakan coba kembali beberapa saat lagi ya.`;
-      }
+function openViewer(url) {
+  removeViewer();
+  const box = document.createElement('div');
+  box.id = 'in-app-viewer';
+  box.style.cssText = 'position:fixed;inset:0;z-index:1000010;background:#fff;display:flex;flex-direction:column';
 
-      const waUrl = appState.pengaturan && appState.pengaturan.whatsapp_url;
-      if (waBtn) {
-        if (isValidUrl(waUrl)) {
-          waBtn.href = waUrl;
-          waBtn.classList.remove('hidden');
-        } else {
-          waBtn.classList.add('hidden');
-        }
-      }
-      modal.classList.remove('hidden');
-    }
+  const back = document.createElement('button');
+  back.textContent = '← Kembali';
+  back.style.cssText = 'background:#1D4ED8;color:#fff;text-align:left;font-weight:600;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))';
+  back.onclick = () => { removeViewer(); history.back(); };
 
+  const frame = document.createElement('iframe');
+  frame.src = url;
+  frame.style.cssText = 'flex:1;width:100%;border:0';
+
+  box.append(back, frame);
+  document.getElementById('aldc-app-root').appendChild(box);
+  history.pushState({ viewer: true }, '');
+}
+
+function removeViewer() {
+  const box = document.getElementById('in-app-viewer');
+  if (box) box.remove();
+}
+
+// Tombol "kembali" HP ikut menutup halaman
+window.addEventListener('popstate', removeViewer);
+    
     function closeEmptyLinkModal() {
       const modal = document.getElementById('empty-link-modal');
       if (modal) modal.classList.add('hidden');
