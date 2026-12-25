@@ -234,6 +234,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button
+              id="btn-pwa-install"
               type="button"
               onclick="triggerPwaInstall()"
               class="px-3 py-1.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold shadow-sm transition active:scale-95"
@@ -788,9 +789,28 @@
             <h3 id="pwa-guide-title" class="font-heading font-extrabold text-slate-900 text-base">Cara Install Aplikasi ALDC</h3>
             <button onclick="closePwaGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-lg">&times;</button>
           </div>
-          <p id="pwa-guide-desc" class="text-xs text-slate-600 leading-relaxed mb-4">
+          <p id="pwa-guide-desc" class="text-xs text-slate-600 leading-relaxed mb-3.5">
             Pasang <strong>ALDC APP</strong> ke layar utama HP Anda agar bisa dibuka langsung seperti aplikasi:
           </p>
+          <!-- Pilihan Tab Android / iPhone -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl mb-4">
+            <button
+              id="pwa-tab-android"
+              type="button"
+              onclick="switchPwaGuideTab('android')"
+              class="py-2 text-xs font-bold rounded-lg bg-white text-blue-600 shadow-sm transition"
+            >
+              Android
+            </button>
+            <button
+              id="pwa-tab-ios"
+              type="button"
+              onclick="switchPwaGuideTab('ios')"
+              class="py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition"
+            >
+              iPhone / iPad
+            </button>
+          </div>
           <ol id="pwa-guide-steps" class="space-y-3 text-xs text-slate-700 mb-5"></ol>
           <button onclick="closePwaGuideModal()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
             Baik, Mengerti
@@ -841,6 +861,8 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPwaPrompt = e;
+      const btn = document.getElementById('btn-pwa-install');
+      if (btn) btn.textContent = 'Install Sekarang';
       if (!isAppInstalled() && !sessionStorage.getItem('aldc_pwa_dismissed')) {
         showPwaBanner();
       }
@@ -864,7 +886,8 @@
     }
 
     function isIosDevice() {
-      return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      const ua = window.navigator.userAgent || '';
+      return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
 
     function initPwaSupport() {
@@ -924,19 +947,41 @@
 
     function openPwaGuideModal() {
       const modal = document.getElementById('pwa-guide-modal');
+      if (!modal) return;
+      switchPwaGuideTab(isIosDevice() ? 'ios' : 'android');
+      modal.classList.remove('hidden');
+    }
+
+    function switchPwaGuideTab(platform) {
       const title = document.getElementById('pwa-guide-title');
       const steps = document.getElementById('pwa-guide-steps');
-      if (!modal || !steps) return;
+      const tabAndroid = document.getElementById('pwa-tab-android');
+      const tabIos = document.getElementById('pwa-tab-ios');
+      if (!steps) return;
 
-      if (isIosDevice()) {
+      const isIos = platform === 'ios';
+      if (tabAndroid && tabIos) {
+        tabAndroid.className = !isIos
+          ? 'py-2 text-xs font-bold rounded-lg bg-white text-blue-600 shadow-sm transition'
+          : 'py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+        tabIos.className = isIos
+          ? 'py-2 text-xs font-bold rounded-lg bg-white text-blue-600 shadow-sm transition'
+          : 'py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      }
+
+      if (isIos) {
         if (title) title.textContent = 'Install ALDC di iPhone / iPad';
         steps.innerHTML = `
           <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
             <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
-            <span>Buka halaman ini di browser <strong>Safari</strong>, lalu ketuk ikon <strong>Bagikan (Share)</strong> di bagian bawah layar.</span>
+            <span>Buka alamat aplikasi ini di browser <strong>Safari</strong> (jika dari WhatsApp, ketuk ikon kompas/Safari di pojok kanan bawah).</span>
           </li>
           <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
             <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+            <span>Ketuk ikon <strong>Bagikan / Share</strong> (kotak dengan panah ke atas) di bagian bawah layar Safari.</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">3</span>
             <span>Geser ke bawah, pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>, lalu ketuk <strong>Tambah</strong>.</span>
           </li>`;
       } else {
@@ -950,306 +995,6 @@
             <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
             <span>Ketuk ikon titik tiga <strong>(⋮)</strong> di pojok kanan atas Chrome, lalu pilih <strong>Tambahkan ke layar utama / Install aplikasi</strong>.</span>
           </li>`;
-      }
-
-      modal.classList.remove('hidden');
-    }
-
-    function closePwaGuideModal() {
-      const modal = document.getElementById('pwa-guide-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    // =========================================================
-    // FIX FULL-PAGE BLOGGER DI LAPTOP/DESKTOP & HP
-    // Memindahkan #aldc-app-root langsung ke <body> agar tidak
-    // terjebak stacking-context / sidebar template Blogger.
-    // =========================================================
-    function mountFullPageOnBlogger() {
-      const root = document.getElementById('aldc-app-root');
-      if (!root) return;
-      if (root.parentElement !== document.body) {
-        document.body.appendChild(root);
-      }
-      Array.from(document.body.children).forEach(el => {
-        if (el.id !== 'aldc-app-root' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') {
-          el.style.setProperty('display', 'none', 'important');
-        }
-      });
-    }
-
-    // =========================================================
-    // DATA DUMMY UNTUK MODE PREVIEW
-    // =========================================================
-    const DUMMY_DATA = {
-      pengaturan: {
-        app_name: "ALDC",
-        app_tagline: "Pendidikan & Pembelajaran Inklusif",
-        greeting_title: "Halo, Selamat Datang!",
-        greeting_subtitle: "Siap belajar dan bertumbuh hari ini?",
-        section_home_title: "Program Unggulan",
-        about_title: "Tentang ALDC",
-        about_desc: "ALDC adalah pusat pendidikan dan pembelajaran inklusif yang mendampingi tumbuh kembang siswa melalui program Al-Qur'an, bimbingan belajar terpadu, penerbitan buku, dan kepemimpinan siswa.",
-        visi: "Mewujudkan generasi pembelajar yang inklusif, berakhlak Qur'ani, mandiri, dan berprestasi.",
-        misi: "1. Menyelenggarakan bimbingan belajar & tahfidz inklusif yang ramah anak.\n2. Mendorong budaya literasi dan penerbitan karya siswa.\n3. Melatih jiwa kepemimpinan dan kemandirian peserta didik.",
-        jam_operasional: "Senin – Sabtu, 08.00 – 17.00 WIB",
-        email: "info@aldc.id",
-        instagram: "@aldc.official",
-        whatsapp_url: "https://wa.me/6281234567890",
-        website_url: "https://aldc.id",
-        alamat: "Yogyakarta, Indonesia"
-      },
-      links: [
-        {
-          ID: "LNK-01",
-          Judul: "Tahsin dan Tahfidz Qur'an Inklusi",
-          Subjudul: "Tahsin & Hafalan Al-Qur'an",
-          Kategori: "Al-Qur'an",
-          Link_Tujuan: "https://drive.google.com",
-          Ikon: "quran",
-          Unggulan: "Ya",
-          Urutan: 1,
-          Status: "Aktif"
-        },
-        {
-          ID: "LNK-02",
-          Judul: "Bimbel ALDC",
-          Subjudul: "Bimbingan Belajar Terpadu",
-          Kategori: "Akademik",
-          Link_Tujuan: "https://drive.google.com",
-          Ikon: "bimbel",
-          Unggulan: "Ya",
-          Urutan: 2,
-          Status: "Aktif"
-        },
-        {
-          ID: "LNK-03",
-          Judul: "Penerbitan Buku",
-          Subjudul: "Cetak & Terbitkan Karya",
-          Kategori: "Literasi",
-          Link_Tujuan: "https://drive.google.com",
-          Ikon: "buku",
-          Unggulan: "Ya",
-          Urutan: 3,
-          Status: "Aktif"
-        },
-        {
-          ID: "LNK-04",
-          Judul: "School Leader",
-          Subjudul: "Pelatihan Kepemimpinan Siswa",
-          Kategori: "Kepemimpinan",
-          Link_Tujuan: "https://drive.google.com",
-          Ikon: "piala",
-          Unggulan: "Ya",
-          Urutan: 4,
-          Status: "Aktif"
-        },
-        {
-          ID: "LNK-05",
-          Judul: "Pendidikan Inklusi",
-          Subjudul: "Layanan & Pendampingan Inklusif",
-          Kategori: "Inklusi",
-          Link_Tujuan: "https://drive.google.com",
-          Ikon: "inklusi",
-          Unggulan: "Ya",
-          Urutan: 5,
-          Status: "Aktif"
-        }
-      ],
-      arsip: [
-        { ID: "FLD-01", Parent_ID: "ROOT", Nama: "Dokumentasi Kegiatan 2026", Deskripsi: "Kumpulan foto & video kegiatan", Tipe: "Folder", Link_Tujuan: "", Urutan: 1, Status: "Aktif" },
-        { ID: "FLD-02", Parent_ID: "ROOT", Nama: "Arsip Administrasi & Kurikulum", Deskripsi: "Modul, silabus, dan panduan guru", Tipe: "Folder", Link_Tujuan: "", Urutan: 2, Status: "Aktif" },
-        { ID: "FLD-03", Parent_ID: "ROOT", Nama: "Galeri Penerbitan Buku", Deskripsi: "Katalog & arsip karya siswa", Tipe: "Folder", Link_Tujuan: "", Urutan: 3, Status: "Aktif" },
-        { ID: "FLD-01A", Parent_ID: "FLD-01", Nama: "Semester 1 (Jan - Jun)", Deskripsi: "Folder dokumentasi semester 1", Tipe: "Folder", Link_Tujuan: "", Urutan: 1, Status: "Aktif" },
-        { ID: "FLD-01B", Parent_ID: "FLD-01", Nama: "Wisuda Tahfidz Inklusi", Deskripsi: "Folder foto & video wisuda", Tipe: "Folder", Link_Tujuan: "", Urutan: 2, Status: "Aktif" },
-        { ID: "DOC-01", Parent_ID: "FLD-01A", Nama: "Album Foto Pembukaan Bimbel", Deskripsi: "Google Drive - Dokumentasi HD", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" },
-        { ID: "DOC-02", Parent_ID: "FLD-01A", Nama: "Video Profil Kelas Tahsin", Deskripsi: "Rekaman kegiatan belajar", Tipe: "Link", Link_Tujuan: "https://youtube.com", Urutan: 2, Status: "Aktif" },
-        { ID: "DOC-03", Parent_ID: "FLD-01B", Nama: "Foto Bersama Wisudawan", Deskripsi: "Folder Drive Wisuda 2026", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" },
-        { ID: "DOC-04", Parent_ID: "FLD-02", Nama: "Panduan Pembelajaran Inklusif (PDF)", Deskripsi: "Dokumen resmi kurikulum ALDC", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" },
-        { ID: "DOC-05", Parent_ID: "FLD-03", Nama: "Katalog Buku Terbitan 2026", Deskripsi: "Daftar buku karya siswa ALDC", Tipe: "Link", Link_Tujuan: "https://drive.google.com", Urutan: 1, Status: "Aktif" }
-      ],
-      notifikasi: [
-        {
-          ID: "NTF-01",
-          Judul: "Pembaruan Folder Arsip Dokumentasi",
-          Pesan: "Seluruh foto kegiatan Semester 1 dan Wisuda Tahfidz kini dapat diakses melalui menu Arsip.",
-          Tanggal: "2026-12-24",
-          Link_Terkait: "",
-          Status: "Aktif"
-        },
-        {
-          ID: "NTF-02",
-          Judul: "Pendaftaran Bimbel ALDC Dibuka",
-          Pesan: "Silakan akses tautan Bimbel ALDC di halaman utama untuk informasi jadwal terbaru.",
-          Tanggal: "2026-12-20",
-          Link_Terkait: "https://drive.google.com",
-          Status: "Aktif"
-        }
-      ]
-    };
-
-    // =========================================================
-    // ILUSTRASI SVG BAWAAN (SESUAI GAMBAR REFERENSI)
-    // =========================================================
-    function getProgramIconHTML(iconValue) {
-      const val = String(iconValue || '').trim();
-      if (val.startsWith('http://') || val.startsWith('https://')) {
-        return `<img src="${escapeHtml(val)}" alt="Ikon" class="w-14 h-14 object-contain rounded-xl shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/64x64/EFF6FF/2563EB?text=ALDC';" />`;
-      }
-
-      const key = val.toLowerCase();
-      if (key === 'quran') {
-        return `
-          <div class="w-14 h-14 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
-              <circle cx="32" cy="24" r="18" fill="#FEF3C7" opacity="0.7"/>
-              <path d="M18 54L32 42L46 54" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M14 39L32 45L50 39" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
-              <path d="M10 35C10 35 20 30 32 37C44 30 54 35 54 35L49 20C49 20 40 17 32 23C24 17 15 20 15 20L10 35Z" fill="#FFFBEB" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M32 23V37" stroke="#D97706" stroke-width="2"/>
-              <path d="M32 10L33.5 13.5L37 15L33.5 16.5L32 20L30.5 16.5L27 15L30.5 13.5L32 10Z" fill="#F59E0B"/>
-            </svg>
-          </div>`;
-      }
-      if (key === 'bimbel') {
-        return `
-          <div class="w-14 h-14 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
-              <rect x="10" y="40" width="38" height="10" rx="3" fill="#4F46E5"/>
-              <rect x="12" y="32" width="36" height="9" rx="3" fill="#F59E0B"/>
-              <rect x="14" y="25" width="34" height="8" rx="3" fill="#10B981"/>
-              <path d="M32 10L52 18L32 26L12 18L32 10Z" fill="#334155"/>
-              <path d="M21 21V28C21 28 26 31 32 31C38 31 43 28 43 28V21" fill="#475569"/>
-              <path d="M48 20V30" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M51 28L41 48L38 52L43 50L54 30L51 28Z" fill="#FB923C" stroke="#C2410C" stroke-width="1.2"/>
-            </svg>
-          </div>`;
-      }
-      if (key === 'buku') {
-        return `
-          <div class="w-14 h-14 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
-              <rect x="24" y="10" width="26" height="34" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
-              <path d="M29 18H45M29 24H45M29 30H41" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-              <rect x="10" y="18" width="28" height="36" rx="4" transform="rotate(-8 10 18)" fill="#D97706" stroke="#92400E" stroke-width="2"/>
-              <rect x="15" y="24" width="16" height="10" rx="2" transform="rotate(-8 15 24)" fill="#FEF3C7"/>
-              <path d="M52 24L38 46L35 53L42 49L56 27L52 24Z" fill="#1E3A8A" stroke="#F59E0B" stroke-width="1.5"/>
-            </svg>
-          </div>`;
-      }
-      if (key === 'piala') {
-        return `
-          <div class="w-14 h-14 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
-              <path d="M18 14H46V26C46 34 40 40 32 40C24 40 18 34 18 26V14Z" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
-              <path d="M18 18H11C11 26 14 30 19 30" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-              <path d="M46 18H53C53 26 50 30 45 30" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-              <rect x="28" y="40" width="8" height="9" fill="#D97706"/>
-              <rect x="20" y="49" width="24" height="6" rx="2" fill="#1E293B"/>
-              <path d="M32 19L34 23.5L39 24L35.2 27.2L36.3 32L32 29.4L27.7 32L28.8 27.2L25 24L30 23.5L32 19Z" fill="#FFFBEB"/>
-            </svg>
-          </div>`;
-      }
-      if (key === 'inklusi') {
-        return `
-          <div class="w-14 h-14 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
-              <circle cx="32" cy="32" r="24" fill="#ECFDF5"/>
-              <circle cx="22" cy="24" r="5" fill="#3B82F6"/>
-              <circle cx="42" cy="24" r="5" fill="#F59E0B"/>
-              <circle cx="32" cy="19" r="5.5" fill="#10B981"/>
-              <path d="M14 42C14 36 18 33 22 33C25 33 27 34.5 28.5 36.5" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
-              <path d="M50 42C50 36 46 33 42 33C39 33 37 34.5 35.5 36.5" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
-              <path d="M23 45C23 37.5 27 33 32 33C37 33 41 37.5 41 45" fill="#10B981" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
-              <path d="M32 45L28.5 41.8C27.2 40.6 27.2 38.7 28.5 37.6C29.7 36.6 31.3 37 32 38.2C32.7 37 34.3 36.6 35.5 37.6C36.8 38.7 36.8 40.6 35.5 41.8L32 45Z" fill="#FFFBEB"/>
-            </svg>
-          </div>`;
-      }
-      return `
-        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-          </svg>
-        </div>`;
-    }
-
-    // =========================================================
-    // INISIALISASI APLIKASI
-    // =========================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      mountFullPageOnBlogger();
-      initPwaSupport();
-
-      if (IS_PREVIEW) {
-        document.getElementById('preview-banner').classList.remove('hidden');
-        document.getElementById('preview-login-hint').classList.remove('hidden');
-      }
-
-      // Muat daftar notifikasi yang sudah dibaca dari localStorage
-      try {
-        const savedReads = localStorage.getItem('aldc_read_notifs');
-        if (savedReads) appState.readNotifIds = JSON.parse(savedReads);
-      } catch (e) {}
-
-      // Pulihkan sesi login jika ada
-      try {
-        const savedUser = sessionStorage.getItem('aldc_user');
-        if (savedUser) {
-          appState.user = JSON.parse(savedUser);
-        }
-      } catch (e) {}
-
-      // Jika URL mengandung #admin, langsung buka form login di Profil
-      if (window.location.hash === '#admin' && !appState.user) {
-        switchTab('profil');
-        revealAdminLoginBox();
-      }
-
-      // Pintasan keyboard Ctrl + Shift + A di laptop untuk membuka Login Admin
-      window.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-          e.preventDefault();
-          switchTab('profil');
-          if (!appState.user) revealAdminLoginBox();
-        }
-      });
-
-      updateAuthUI();
-      refreshAllData();
-    });
-
-    // =========================================================
-    // KOMUNIKASI BACKEND GAS / DATA PREVIEW
-    // =========================================================
-    async function refreshAllData() {
-      showLoading(true);
-      try {
-        if (IS_PREVIEW) {
-          await new Promise(r => setTimeout(r, 250));
-          appState.pengaturan = { ...DUMMY_DATA.pengaturan };
-          appState.links = JSON.parse(JSON.stringify(DUMMY_DATA.links));
-          appState.arsip = JSON.parse(JSON.stringify(DUMMY_DATA.arsip));
-          appState.notifikasi = JSON.parse(JSON.stringify(DUMMY_DATA.notifikasi));
-        } else {
-          const res = await fetch(`${GAS_URL}?action=getInitialData`);
-          const json = await res.json();
-          if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
-          appState.pengaturan = json.data.pengaturan || {};
-          appState.links = json.data.links || [];
-          appState.arsip = json.data.arsip || [];
-          appState.notifikasi = json.data.notifikasi || [];
-        }
-
-        applyPengaturanUI();
-        renderHomeLinks();
-        renderArsip();
-        renderNotifikasi();
-        checkUnreadNotifPopup();
-        renderAdminLists();
-      } catch (err) {
-        showToast('Gagal memuat data: ' + err.message);
-      } finally {
-        showLoading(false);
       }
     }
 
