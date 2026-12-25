@@ -1,10 +1,13 @@
-const CACHE_NAME = 'aldc-app-v1';
+const CACHE_NAME = 'aldc-app-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
-  '/manifest.json'
+  '/manifest.json',
+  '/logo-192.png',
+  '/logo-512.png'
 ];
 
+// Install: simpan aset utama dan logo ke dalam cache
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
@@ -12,6 +15,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
+// Activate: hapus cache versi lama agar perubahan index.html langsung aktif
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -21,10 +25,16 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Strategi Network-First agar data dari Google Spreadsheet selalu terbaru
+// Fetch: Strategi Network-First agar data dari Google Spreadsheet selalu terbaru,
+// dengan fallback aman saat perangkat sedang offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request).catch(async () => {
+      const cached = await caches.match(event.request);
+      if (cached) return cached;
+      if (event.request.mode === 'navigate') return caches.match('/index.html');
+      return new Response('', { status: 503, statusText: 'Offline' });
+    })
   );
 });
