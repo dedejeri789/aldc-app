@@ -1152,6 +1152,7 @@
 
       const frame = document.createElement('iframe');
       frame.src = url;
+      frame.allow = 'clipboard-read; clipboard-write';
       frame.style.cssText = 'flex:1;width:100%;border:0';
 
       box.append(back, frame);
